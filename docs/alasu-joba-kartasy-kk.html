@@ -472,6 +472,33 @@ details.fn summary .chips { margin-top: 6px; }
   .trow .right { justify-content: flex-start; }
   .seg button { font-size: 12px; }
 }
+  .org-chart { padding: clamp(14px, 3vw, 30px); }
+  .org-chart h2 { margin-top: 0; }
+  .org-chart ul { list-style: none; margin: 0; padding: 0; }
+  .org-chart .org-node { display: block; padding: .55rem .7rem; border: 1px solid #d4ddea; border-radius: 8px; background: #fff; color: #21354e; font-weight: 650; overflow-wrap: anywhere; }
+  .org-chart .org-node small { display: block; margin-top: .2rem; color: #4c6075; font-weight: 400; }
+  .org-chart .org-ceo { max-width: 26rem; margin: 0 auto; text-align: center; background: #1b304b; color: #fff; border-color: transparent; }
+  .org-chart .org-branches, .org-chart .org-units { display: grid; gap: 12px; }
+  .org-chart .org-branches { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); margin-top: 18px; }
+  .org-chart .org-branch { --org-tone: #60489a; min-width: 0; }
+  .org-chart .org-branch + .org-branch { --org-tone: #11786f; }
+  .org-chart .org-lead { background: var(--org-tone); color: #fff; text-align: center; border-color: transparent; }
+  .org-chart .org-lead small { color: inherit; }
+  .org-chart .org-units { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 12px; }
+  .org-chart .org-branch + .org-branch .org-units { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .org-chart .org-unit { padding: 8px; border-radius: 9px; background: #f0ecf8; border-top: 3px solid var(--org-tone); }
+  .org-chart .org-unit:nth-child(2) { background: #fbf1e2; --org-tone: #99601c; }
+  .org-chart .org-branch + .org-branch .org-unit { background: #eaf2fc; --org-tone: #28669e; }
+  .org-chart .org-branch + .org-branch .org-unit + .org-unit { background: #e7f5f1; --org-tone: #11786f; }
+  .org-chart .org-reports { margin-left: 5px; padding-left: 10px; border-left: 1px solid var(--org-tone); }
+  .org-chart .org-reports > li { position: relative; padding-top: 8px; }
+  .org-chart .org-reports > li::before { content: ''; position: absolute; width: 10px; border-top: 1px solid var(--org-tone); left: -10px; top: 1.5rem; }
+  @media (max-width: 1100px) {
+    .org-chart .org-branches { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 680px) {
+    .org-chart .org-units, .org-chart .org-branch + .org-branch .org-units { grid-template-columns: minmax(0, 1fr); }
+  }
 </style>
 
 </head>
@@ -1263,6 +1290,75 @@ details.fn summary .chips { margin-top: 6px; }
     }
     root.appendChild(h('div', { class: 'cyc' }, [h('div', { class: 'ring-box' }, [ring, key]), det]));
   }
+  function renderOrgChart(root) {
+    function label(pair) { return pair[LANG === 'kk' ? 1 : 0]; }
+    function node(role, count, reports, note, style) {
+      var caption = label(role) + (count == null ? '' : ' · ' + count);
+      return h('li', { class: style === 'unit' ? 'org-unit' : style === 'lead' ? 'org-branch' : null }, [
+        h('span', { class: 'org-node' + (style === 'lead' ? ' org-lead' : ''), notr: true }, [
+          caption, note ? h('small', { text: label(note), notr: true }) : null
+        ]),
+        reports ? h('ul', { class: style === 'lead' ? 'org-units' : 'org-reports' }, reports) : null
+      ]);
+    }
+    var finance = node(['Финансовая часть', 'Қаржы бөлімі'], null, [
+      node(['Главный бухгалтер', 'Бас бухгалтер'], 1, [
+        node(['Финансовый аналитик', 'Қаржы талдаушысы'], 1),
+        node(['Операторы', 'Операторлар'], 2),
+        node(['Помощники бухгалтера', 'Бухгалтер көмекшілері'], 2)
+      ])
+    ], null, 'unit');
+    var logistics = node(['Логистическая часть', 'Логистика бөлімі'], null, [
+      node(['Логист по складу', 'Қойма логисі'], 1),
+      node(['Логист по доставке', 'Жеткізу логисі'], 1, [
+        node(['Экспедиторы', 'Экспедиторлар'], '10*'),
+        node(['Старший водитель', 'Аға жүргізуші'], null, null,
+          ['Отдельная ставка не утверждена', 'Жеке штат бірлігі бекітілмеген'])
+      ]),
+      node(['Логист по холодильникам', 'Тоңазытқыштар логисі'], 1),
+      node(['Заведующий складом', 'Қойма меңгерушісі'], 1, [
+        node(['Кладовщики', 'Қоймашылар'], 4),
+        node(['Комплектовщики', 'Тауар жинақтаушылар'], 6),
+        node(['Водители погрузчика', 'Жүк тиегіш жүргізушілері'], 2),
+        node(['Водитель тягача', 'Тартқыш көлік жүргізушісі'], 1)
+      ])
+    ], null, 'unit');
+    var administration = node(['Административная часть · АДМ', 'Әкімшілік бөлім · ӘКІМ'], null, [
+      node(['HR', 'Персонал жөніндегі маман'], 1),
+      node(['IT-специалист', 'IT маманы'], 1),
+      node(['Юрист', 'Заңгер']),
+      node(['Служба безопасности', 'Қауіпсіздік қызметі'], 1),
+      node(['Маркетинг', 'Маркетинг'])
+    ], null, 'unit');
+    var sales = node(['Коммерческий директор', 'Коммерциялық директор'], 1, [
+      node(['Руководитель отдела продаж', 'Сату бөлімінің басшысы']),
+      node(['Аналитик продаж', 'Сату талдаушысы']),
+      node(['Супервайзеры', 'Супервайзерлер'], 3, [
+        node(['Торговые представители', 'Сауда өкілдері'], 25),
+        node(['Мерчендайзеры', 'Мерчандайзерлер'], 10),
+        node(['Стационарные мерчендайзеры', 'Тұрақты сауда нүктелеріндегі мерчандайзерлер'], 10)
+      ])
+    ], null, 'unit');
+    var territories = node(['Территориальные менеджеры', 'Аумақтық менеджерлер'], 5, null,
+      ['Регионы и дистрибьюторы', 'Өңірлер мен дистрибьюторлар'], 'unit');
+
+    root.appendChild(h('section', { class: 'main org-chart', 'aria-labelledby': 'org-heading' }, [
+      h('h2', { id: 'org-heading', text: label(['Организационная структура ESK / ALASU', 'ESK / ALASU ұйымдық құрылымы']), notr: true }),
+      h('p', { class: 'sum', text: label(['Обновлено 22 октября 2026 года', '2026 жылғы 22 қазанда жаңартылды']), notr: true }),
+      h('ul', null, [h('li', null, [
+        h('span', { class: 'org-node org-ceo', text: label(['Генеральный директор', 'Бас директор']) + ' · 1', notr: true }),
+        h('ul', { class: 'org-branches' }, [
+          node(['Финансовый директор', 'Қаржы директоры'], null, [finance, logistics, administration], ['Равиль', 'Равиль'], 'lead'),
+          node(['Региональный директор', 'Өңірлік директор'], 1, [sales, territories], null, 'lead')
+        ])
+      ])]),
+      h('p', { class: 'sum', text: label([
+        '* Численность экспедиторов требует уточнения: ранее указано 10, затем 9. Отдельная ставка старшего водителя не утверждена.',
+        '* Экспедиторлар санын нақтылау қажет: бастапқыда 10, кейін 9 деп көрсетілген. Аға жүргізушіге жеке штат бірлігі бекітілмеген.'
+      ]), notr: true })
+    ]));
+  }
+
   function renderProject(root) {
     var nRoles = ROLES ? (ROLES.roles || []).filter(function (r) { return r.code !== 'system'; }).length : 0;
     var nScr = 0;
@@ -1286,12 +1382,14 @@ details.fn summary .chips { margin-top: 6px; }
       return;
     }
     var hasCycle = !!(P.cycle && (P.cycle.stages || []).length);
-    if (!hasCycle) state.pview = 'map';
-    root.appendChild(h('div', { class: 'bar', style: null }, [h('div', { class: 'seg sm', role: 'group', 'aria-label': 'Что показать' }, [['map', 'Карта проекта'], ['cycle', 'Рабочий цикл']].map(function (m) {
+    if (!hasCycle && state.pview === 'cycle') state.pview = 'map';
+    root.appendChild(h('div', { class: 'bar', style: null }, [h('div', { class: 'seg sm', role: 'group', 'aria-label': 'Что показать' }, [['map', 'Карта проекта'], ['cycle', 'Рабочий цикл'], ['org', LANG === 'kk' ? 'Ұйымдық құрылым' : 'Организационная структура']].map(function (m) {
       if (m[0] === 'cycle' && !hasCycle) return null;
       return h('button', { type: 'button', id: 'pv-' + m[0], 'aria-pressed': state.pview === m[0] ? 'true' : 'false', onclick: function () { state.pview = m[0]; try { localStorage.setItem('alasu-map-pview', m[0]); } catch (e) {} render(); } }, [m[1]]);
     })), DATA.site ? h('a', { class: 'lbtn', href: 'alasu-joba-kartasy-kk.drawio', download: true, text: 'Редактируемая схема (draw.io)' }) : null]));
-    if (state.pview === 'cycle') renderCycle(root, P); else renderMap(root, P);
+    if (state.pview === 'cycle') renderCycle(root, P);
+    else if (state.pview === 'org') renderOrgChart(root);
+    else renderMap(root, P);
   }
 
   // ---- вид: люди — роли, что делает каждая, в каких процессах и таблицах
@@ -1693,7 +1791,7 @@ details.fn summary .chips { margin-top: 6px; }
   applyStatic();
   var routed = route();
   if (!routed) { try { var savedView = localStorage.getItem('alasu-map-view'); if (VIEWS.indexOf(savedView) !== -1 || savedView === 'functions') state.view = savedView; } catch (e) {} }
-  try { var pv = localStorage.getItem('alasu-map-pview'); if (pv === 'map' || pv === 'cycle') state.pview = pv; } catch (e) {}
+  try { var pv = localStorage.getItem('alasu-map-pview'); if (pv === 'map' || pv === 'cycle' || pv === 'org') state.pview = pv; } catch (e) {}
   try { var cm = localStorage.getItem('alasu-map-cmode'); if (cm === 'list' || cm === 'pipe') state.cMode = cm; } catch (e) {}
   if (!FLOWS.length && state.view === 'chains') state.view = 'tables';
   render();
