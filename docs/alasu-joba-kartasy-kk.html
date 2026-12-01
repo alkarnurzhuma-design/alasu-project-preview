@@ -474,6 +474,7 @@ details.fn summary .chips { margin-top: 6px; }
 }
   .org-chart { padding: clamp(14px, 3vw, 30px); }
   .org-chart h2 { margin-top: 0; }
+  .org-chart .org-language { display: inline-flex; flex-wrap: wrap; margin-bottom: 1rem; }
   .org-chart ul { list-style: none; margin: 0; padding: 0; }
   .org-chart .org-node { display: block; padding: .55rem .7rem; border: 1px solid #d4ddea; border-radius: 8px; background: #fff; color: #21354e; font-weight: 650; overflow-wrap: anywhere; }
   .org-chart .org-node small { display: block; margin-top: .2rem; color: #4c6075; font-weight: 400; }
@@ -1290,8 +1291,22 @@ details.fn summary .chips { margin-top: 6px; }
     }
     root.appendChild(h('div', { class: 'cyc' }, [h('div', { class: 'ring-box' }, [ring, key]), det]));
   }
+  var orgLanguage = null;
   function renderOrgChart(root) {
-    function label(pair) { return pair[LANG === 'kk' ? 1 : 0]; }
+    var lang = orgLanguage || LANG;
+    function label(translations) { return translations[lang === 'zh-CN' ? 2 : lang === 'kk' ? 1 : 0]; }
+    var languagePicker = h('div', { class: 'seg sm org-language', role: 'group',
+      'aria-label': label(['Язык схемы', 'Сызба тілі', '组织架构语言']), notr: true
+    }, [['kk', 'Қазақша'], ['ru', 'Русский'], ['zh-CN', '中文']].map(function (option) {
+      return h('button', { type: 'button', id: 'org-lang-' + option[0], lang: option[0],
+        'aria-pressed': String(lang === option[0]), notr: true,
+        onclick: function () {
+          orgLanguage = option[0];
+          render();
+          document.getElementById('org-lang-' + option[0]).focus();
+        }
+      }, [option[1]]);
+    }));
     function node(role, count, reports, note, style) {
       var caption = label(role) + (count == null ? '' : ' · ' + count);
       return h('li', { class: style === 'unit' ? 'org-unit' : style === 'lead' ? 'org-branch' : null }, [
@@ -1301,60 +1316,62 @@ details.fn summary .chips { margin-top: 6px; }
         reports ? h('ul', { class: style === 'lead' ? 'org-units' : 'org-reports' }, reports) : null
       ]);
     }
-    var finance = node(['Финансовая часть', 'Қаржы бөлімі'], null, [
-      node(['Главный бухгалтер', 'Бас бухгалтер'], 1, [
-        node(['Финансовый аналитик', 'Қаржы талдаушысы'], 1),
-        node(['Операторы', 'Операторлар'], 2),
-        node(['Помощники бухгалтера', 'Бухгалтер көмекшілері'], 2)
+    var finance = node(['Финансовая часть', 'Қаржы бөлімі', '财务部门'], null, [
+      node(['Главный бухгалтер', 'Бас бухгалтер', '总会计师'], 1, [
+        node(['Финансовый аналитик', 'Қаржы талдаушысы', '财务分析师'], 1),
+        node(['Операторы', 'Операторлар', '操作员'], 2),
+        node(['Помощники бухгалтера', 'Бухгалтер көмекшілері', '会计助理'], 2)
       ])
     ], null, 'unit');
-    var logistics = node(['Логистическая часть', 'Логистика бөлімі'], null, [
-      node(['Логист по складу', 'Қойма логисі'], 1),
-      node(['Логист по доставке', 'Жеткізу логисі'], 1, [
-        node(['Экспедиторы', 'Экспедиторлар'], '10*'),
-        node(['Старший водитель', 'Аға жүргізуші'], null, null,
-          ['Отдельная ставка не утверждена', 'Жеке штат бірлігі бекітілмеген'])
+    var logistics = node(['Логистическая часть', 'Логистика бөлімі', '物流部门'], null, [
+      node(['Логист по складу', 'Қойма логисі', '仓储物流专员'], 1),
+      node(['Логист по доставке', 'Жеткізу логисі', '配送物流专员'], 1, [
+        node(['Экспедиторы', 'Экспедиторлар', '随车配送员'], '10*'),
+        node(['Старший водитель', 'Аға жүргізуші', '资深司机'], null, null,
+          ['Отдельная ставка не утверждена', 'Жеке штат бірлігі бекітілмеген', '独立岗位编制尚未获批'])
       ]),
-      node(['Логист по холодильникам', 'Тоңазытқыштар логисі'], 1),
-      node(['Заведующий складом', 'Қойма меңгерушісі'], 1, [
-        node(['Кладовщики', 'Қоймашылар'], 4),
-        node(['Комплектовщики', 'Тауар жинақтаушылар'], 6),
-        node(['Водители погрузчика', 'Жүк тиегіш жүргізушілері'], 2),
-        node(['Водитель тягача', 'Тартқыш көлік жүргізушісі'], 1)
+      node(['Логист по холодильникам', 'Тоңазытқыштар логисі', '冷柜物流专员'], 1),
+      node(['Заведующий складом', 'Қойма меңгерушісі', '仓库主管'], 1, [
+        node(['Кладовщики', 'Қоймашылар', '仓库管理员'], 4),
+        node(['Комплектовщики', 'Тауар жинақтаушылар', '拣货员'], 6),
+        node(['Водители погрузчика', 'Жүк тиегіш жүргізушілері', '叉车司机'], 2),
+        node(['Водитель тягача', 'Тартқыш көлік жүргізушісі', '牵引车司机'], 1)
       ])
     ], null, 'unit');
-    var administration = node(['Административная часть · АДМ', 'Әкімшілік бөлім · ӘКІМ'], null, [
-      node(['HR', 'Персонал жөніндегі маман'], 1),
-      node(['IT-специалист', 'IT маманы'], 1),
-      node(['Юрист', 'Заңгер']),
-      node(['Служба безопасности', 'Қауіпсіздік қызметі'], 1),
-      node(['Маркетинг', 'Маркетинг'])
+    var administration = node(['Административная часть · АДМ', 'Әкімшілік бөлім · ӘКІМ', '行政部门'], null, [
+      node(['HR', 'Персонал жөніндегі маман', '人力资源专员'], 1),
+      node(['IT-специалист', 'IT маманы', 'IT 专员'], 1),
+      node(['Юрист', 'Заңгер', '法务专员']),
+      node(['Служба безопасности', 'Қауіпсіздік қызметі', '安保部门'], 1),
+      node(['Маркетинг', 'Маркетинг', '市场营销'])
     ], null, 'unit');
-    var sales = node(['Коммерческий директор', 'Коммерциялық директор'], 1, [
-      node(['Руководитель отдела продаж', 'Сату бөлімінің басшысы']),
-      node(['Аналитик продаж', 'Сату талдаушысы']),
-      node(['Супервайзеры', 'Супервайзерлер'], 3, [
-        node(['Торговые представители', 'Сауда өкілдері'], 25),
-        node(['Мерчендайзеры', 'Мерчандайзерлер'], 10),
-        node(['Стационарные мерчендайзеры', 'Тұрақты сауда нүктелеріндегі мерчандайзерлер'], 10)
+    var sales = node(['Коммерческий директор', 'Коммерциялық директор', '商务总监'], 1, [
+      node(['Руководитель отдела продаж', 'Сату бөлімінің басшысы', '销售部经理']),
+      node(['Аналитик продаж', 'Сату талдаушысы', '销售分析师']),
+      node(['Супервайзеры', 'Супервайзерлер', '销售督导'], 3, [
+        node(['Торговые представители', 'Сауда өкілдері', '销售代表'], 25),
+        node(['Мерчендайзеры', 'Мерчандайзерлер', '商品陈列员'], 10),
+        node(['Стационарные мерчендайзеры', 'Тұрақты сауда нүктелеріндегі мерчандайзерлер', '驻店商品陈列员'], 10)
       ])
     ], null, 'unit');
-    var territories = node(['Территориальные менеджеры', 'Аумақтық менеджерлер'], 5, null,
-      ['Регионы и дистрибьюторы', 'Өңірлер мен дистрибьюторлар'], 'unit');
+    var territories = node(['Территориальные менеджеры', 'Аумақтық менеджерлер', '区域经理'], 5, null,
+      ['Регионы и дистрибьюторы', 'Өңірлер мен дистрибьюторлар', '各地区及经销商'], 'unit');
 
-    root.appendChild(h('section', { class: 'main org-chart', 'aria-labelledby': 'org-heading' }, [
-      h('h2', { id: 'org-heading', text: label(['Организационная структура ESK / ALASU', 'ESK / ALASU ұйымдық құрылымы']), notr: true }),
-      h('p', { class: 'sum', text: label(['Обновлено 22 октября 2026 года', '2026 жылғы 22 қазанда жаңартылды']), notr: true }),
+    root.appendChild(h('section', { class: 'main org-chart', lang: lang, 'aria-labelledby': 'org-heading' }, [
+      languagePicker,
+      h('h2', { id: 'org-heading', text: label(['Организационная структура ESK / ALASU', 'ESK / ALASU ұйымдық құрылымы', 'ESK / ALASU 组织架构']), notr: true }),
+      h('p', { class: 'sum', text: label(['Обновлено 22 октября 2026 года', '2026 жылғы 22 қазанда жаңартылды', '更新于 2026 年 10 月 22 日']), notr: true }),
       h('ul', null, [h('li', null, [
-        h('span', { class: 'org-node org-ceo', text: label(['Генеральный директор', 'Бас директор']) + ' · 1', notr: true }),
+        h('span', { class: 'org-node org-ceo', text: label(['Генеральный директор', 'Бас директор', '总经理']) + ' · 1', notr: true }),
         h('ul', { class: 'org-branches' }, [
-          node(['Финансовый директор', 'Қаржы директоры'], null, [finance, logistics, administration], ['Равиль', 'Равиль'], 'lead'),
-          node(['Региональный директор', 'Өңірлік директор'], 1, [sales, territories], null, 'lead')
+          node(['Финансовый директор', 'Қаржы директоры', '财务总监'], null, [finance, logistics, administration], ['Равиль', 'Равиль', '拉维尔'], 'lead'),
+          node(['Региональный директор', 'Өңірлік директор', '大区总监'], 1, [sales, territories], null, 'lead')
         ])
       ])]),
       h('p', { class: 'sum', text: label([
         '* Численность экспедиторов требует уточнения: ранее указано 10, затем 9. Отдельная ставка старшего водителя не утверждена.',
-        '* Экспедиторлар санын нақтылау қажет: бастапқыда 10, кейін 9 деп көрсетілген. Аға жүргізушіге жеке штат бірлігі бекітілмеген.'
+        '* Экспедиторлар санын нақтылау қажет: бастапқыда 10, кейін 9 деп көрсетілген. Аға жүргізушіге жеке штат бірлігі бекітілмеген.',
+        '* 随车配送员人数待确认：先前标为 10 人，后改为 9 人。资深司机的独立岗位编制尚未获批。'
       ]), notr: true })
     ]));
   }
@@ -1780,7 +1797,7 @@ details.fn summary .chips { margin-top: 6px; }
   }
   function setLang(l) {
     if (l === LANG || (l === 'kk' && !DATA.kk)) return;
-    LANG = l; txCache = {};
+    LANG = l; orgLanguage = null; txCache = {};
     try { localStorage.setItem('alasu-map-lang', l); } catch (e) {}
     applyStatic(); render();
     if (state.table) renderPanel();
