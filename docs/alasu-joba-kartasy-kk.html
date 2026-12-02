@@ -500,6 +500,79 @@ details.fn summary .chips { margin-top: 6px; }
   @media (max-width: 680px) {
     .org-chart .org-units, .org-chart .org-branch + .org-branch .org-units { grid-template-columns: minmax(0, 1fr); }
   }
+/* схема процесса с доски: блоки нажимаются, справа объяснение */
+.sch-intro { max-width: 82ch; }
+.sch-note { font-size: 12.5px; margin: 4px 0 14px; max-width: 82ch; }
+.sch { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 370px); gap: 16px; align-items: start; }
+.sch-box { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--top-h, 64px) + 12px); background: var(--surface); border: 1px solid var(--line); border-radius: 15px; overflow: hidden; min-width: 0; }
+.sch-scroll { overflow-x: auto; background-color: var(--bg); background-image: radial-gradient(var(--dot) 1px, transparent 1px); background-size: 22px 22px; }
+.sch-scroll svg { display: block; width: 100%; height: auto; min-width: 640px; }
+.sch-key { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 9px 14px; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-3); align-items: center; }
+.sch-key span { display: inline-flex; align-items: center; gap: 6px; }
+.sch-key i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; background: var(--k-bg); border: 1px solid var(--k-bd); }
+.sch-key .k-role { --k-bg: var(--web-bg); --k-bd: var(--web-ink); }
+.sch-key .k-log { --k-bg: var(--ph-bg); --k-bd: var(--ph-ink); }
+.sch-key .k-pay { --k-bg: var(--cli-bg); --k-bd: var(--cli-ink); }
+.sch-key .k-note { --k-bg: var(--auto-bg); --k-bd: var(--auto-bd); }
+.sch-key .ln { display: inline-block; width: 22px; border-top: 2px solid var(--ink-3); }
+.sch-key .ln.thin { border-top: 1.5px solid var(--ink-4); }
+.sch-key .num { display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: var(--ink-3); color: var(--surface); font-size: 10px; font-weight: 700; }
+.sch-det { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--top-h, 64px) + 12px); }
+.sch-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.sch-btns { display: flex; gap: 6px; }
+.sch-btns .pbtn.primary { min-width: 0; }
+.sch-orig { margin-top: 6px; font-size: 13px; color: var(--ink-3); }
+.sch-orig b { color: var(--ink); font-weight: 650; }
+.sch-det .chips .chip { font-size: 12.5px; }
+.sch-det .chips .st-n { width: 18px; height: 18px; font-size: 10px; background: var(--ink-3); color: var(--surface); }
+.sch-items { margin: 6px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; color: var(--ink-2); font-size: 13.5px; }
+.sch-ask { margin-top: 14px; font-size: 13px; line-height: 1.45; color: var(--upd); background: var(--upd-soft); border-radius: var(--r-md); padding: 8px 10px; }
+.sch-ask b { font-weight: 700; }
+.sn { cursor: pointer; outline: none; }
+.sn.t-role { --n-ink: var(--web-ink); --n-bg: var(--web-bg); --n-bd: var(--web-bd); }
+.sn.t-log { --n-ink: var(--ph-ink); --n-bg: var(--ph-bg); --n-bd: var(--ph-bd); }
+.sn.t-pay { --n-ink: var(--cli-ink); --n-bg: var(--cli-bg); --n-bd: var(--cli-bd); }
+.sn.t-note { --n-ink: var(--auto-ink); --n-bg: var(--auto-bg); --n-bd: var(--auto-bd); }
+.sn .bx { fill: var(--n-bg); stroke: var(--n-bd); stroke-width: 1.6; transition: stroke 0.12s, stroke-width 0.12s; }
+.sn.t-note .bx { stroke-dasharray: 6 4; }
+.sn:hover .bx, .sn.near .bx { stroke: var(--n-ink); stroke-width: 2.4; }
+.sn:focus-visible .bx { stroke: var(--accent); stroke-width: 3; stroke-dasharray: none; }
+.sn.on .bx { stroke: var(--accent); stroke-width: 3.6; stroke-dasharray: none; }
+.sn text { pointer-events: none; font-family: var(--font); text-anchor: middle; }
+.sn text.st { text-anchor: start; }
+.sn .lb { fill: var(--ink); font-weight: 700; }
+.sn .cp { fill: var(--n-ink); font-size: 16px; font-weight: 600; }
+.sn .tgt { fill: #d0504a; font-size: 17px; font-weight: 650; letter-spacing: 0.02em; }
+.sn .ph { fill: var(--n-ink); font-size: 15px; font-weight: 700; letter-spacing: 0.14em; }
+.sn .pbk { fill: none; stroke: var(--n-ink); stroke-width: 2; }
+.sn .pdot { fill: var(--n-ink); }
+.sn .psep { stroke: var(--n-bd); stroke-width: 1; }
+.sn .bdc { fill: var(--n-ink); stroke: var(--surface); stroke-width: 2.5; }
+.sn.on .bdc { fill: var(--accent); }
+.sn .bdt { fill: var(--surface); font-size: 15px; font-weight: 700; }
+.se { fill: none; stroke: var(--ink-3); stroke-width: 2.2; stroke-linecap: round; }
+.se.sec { stroke: var(--ink-4); stroke-width: 1.7; }
+.se.on { stroke: var(--accent); stroke-width: 3.2; }
+.ma { fill: none; stroke: var(--ink-3); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ma.ma2 { stroke: var(--ink-4); }
+.ma.ma3 { stroke: var(--accent); }
+.sl { font-family: var(--font); font-size: 21px; font-weight: 700; fill: var(--ink-2); text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 7px; stroke-linejoin: round; pointer-events: none; }
+@media (max-width: 1180px) {
+  .sch { grid-template-columns: minmax(0, 1fr); }
+  .sch-box { position: static; }
+}
+
+/* оргструктура: каждый сотрудник и отдел нажимается, карточка открывается справа */
+.org-chart .org-hint { margin: 6px 0 14px; padding: 8px 12px; border-radius: var(--r-md); background: var(--accent-soft); color: var(--accent-ink); font-size: 13.5px; max-width: 72ch; }
+.org-chart button.org-node { width: 100%; font: inherit; font-weight: 650; text-align: left; cursor: pointer; transition: border-color 0.12s, box-shadow 0.12s, filter 0.12s; }
+.org-chart button.org-node.org-ceo, .org-chart button.org-node.org-lead { text-align: center; }
+.org-chart button.org-node:hover { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.org-chart button.org-node.org-ceo:hover, .org-chart button.org-node.org-lead:hover { filter: brightness(1.15); }
+.panel .org-k { font-size: 12px; font-weight: 650; color: var(--ink-3); margin: 12px 0 6px; }
+.panel .blk > .org-k:first-of-type { margin-top: 0; }
+.panel .org-k.no { color: var(--upd); }
+.panel .org-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; color: var(--ink-2); font-size: 13.5px; }
+.panel .org-roles { margin-top: 8px; flex-wrap: wrap; }
 </style>
 
 </head>
@@ -869,7 +942,7 @@ details.fn summary .chips { margin-top: 6px; }
     if (ex && (!ex.steps || ex.steps.length !== steps.length)) ex = null;
     var head = h('section', { class: 'main' }, [h('h2', { text: cur.title }), h('p', { class: 'sum', text: cur.summary })]);
     if (ex && ex.story) head.appendChild(h('p', { class: 'story' }, [h('b', { text: 'Пример: ' }), ex.story]));
-    if (cur.id === 'order-to-cash' && PROJECT && PROJECT.cycle) head.appendChild(h('p', { class: 'sum' }, [h('button', { type: 'button', class: 'lbtn', onclick: function () { setView('project'); } }, ['Коротко, в восьми этапах, эта же цепочка показана в разделе «Проект» →'])]));
+    if (cur.id === 'order-to-cash' && PROJECT && PROJECT.cycle) head.appendChild(h('p', { class: 'sum' }, [h('button', { type: 'button', class: 'lbtn', notr: true, onclick: function () { state.pview = 'scheme'; try { localStorage.setItem('alasu-map-pview', 'scheme'); } catch (e) {} setView('project'); } }, [schL(['Коротко эта цепочка показана на схеме процесса в разделе «Проект» →', 'Бұл тізбек «Жоба» бөліміндегі процесс сызбасында қысқаша көрсетілген →', '该流程的简要版见“项目”中的业务流程图 →'])])]));
     root.appendChild(head);
     var order = [], byWho = {};
     steps.forEach(function (s, i) { var w = s.who || '—'; if (!byWho[w]) { byWho[w] = []; order.push(w); } byWho[w].push(i + 1); });
@@ -1309,10 +1382,89 @@ details.fn summary .chips { margin-top: 6px; }
     }
     root.appendChild(h('div', { class: 'cyc' }, [h('div', { class: 'ring-box' }, [ring, key]), det]));
   }
-  var orgLanguage = null;
+  // ---- оргструктура ESK / ALASU: каждый сотрудник и отдел нажимается — справа карточка:
+  // что делает, чем пользуется (телефон, сайт, экраны), за что отвечает (шаги процессов). Данные — из каталога ролей.
+  var orgLanguage = null, orgOpen = null, orgRoleIdx = 0;
+  function orgPick(t, lang) { return t == null ? '' : typeof t === 'string' ? t : (t[lang === 'zh-CN' ? 2 : lang === 'kk' ? 1 : 0] || t[0] || ''); }
+  function orgTx(s, lang) {
+    if (typeof s !== 'string' || !s || lang === 'ru') return s;
+    var d = dictionaries[lang];
+    if (d && typeof d[s] === 'string') return d[s];
+    return lang === LANG ? tx(s) : s;
+  }
+  var ORG_TXT = {
+    hint: ['Нажмите на любого сотрудника или отдел — откроется полная информация: что делает, чем пользуется и за что отвечает.',
+      'Кез келген қызметкерді немесе бөлімді басыңыз — толық ақпарат ашылады: не істейді, не қолданады және неге жауапты.',
+      '点击任一岗位或部门，即可查看完整信息：做什么、使用什么、负责什么。'],
+    staff: ['По штату', 'Штат бойынша', '编制'], dept: ['Подразделение', 'Бөлім', '部门'], boss: ['Подчиняется', 'Кімге бағынады', '上级'],
+    subs: ['В подчинении', 'Қол астында', '下属'], members: ['Кто входит', 'Құрамы', '成员'], place: ['Место в структуре', 'Құрылымдағы орны', '在组织中的位置'],
+    role: ['Роль в системе Alasu', 'Alasu жүйесіндегі рөлі', 'Alasu 系统角色'],
+    two: ['В системе этим сотрудникам подходят две роли — выберите:', 'Жүйеде бұл қызметкерлерге екі рөл сәйкес келеді — таңдаңыз:', '系统中有两个角色适用于这些员工，请选择：'],
+    what: ['Что делает', 'Не істейді', '做什么'], can: ['Что может в системе', 'Жүйеде не істей алады', '系统中可以做的事'], cannot: ['Чего не может', 'Не істей алмайды', '不能做的事'],
+    use: ['Чем пользуется', 'Не қолданады', '使用什么'], where: ['Где работает', 'Қайда жұмыс істейді', '在哪里工作'],
+    phone: ['Экраны в телефоне', 'Телефондағы экрандар', '手机端页面'], web: ['Разделы сайта Alasu', 'Alasu сайтының бөлімдері', 'Alasu 网站栏目'],
+    sees: ['Какие данные видит', 'Қандай деректерді көреді', '可查看的数据'], noScr: ['Отдельных экранов нет.', 'Жеке экрандары жоқ.', '没有单独的页面。'],
+    resp: ['За что отвечает', 'Неге жауапты', '负责什么'],
+    respIntro: ['В процессах Alasu выполняет эти шаги (нажмите, чтобы открыть шаг):', 'Alasu процестерінде мына қадамдарды орындайды (қадамды ашу үшін басыңыз):', '在 Alasu 流程中负责以下步骤（点击可打开该步骤）：'],
+    noResp: ['В описанных процессах отдельных шагов у этой роли нет.', 'Сипатталған процестерде бұл рөлдің жеке қадамдары жоқ.', '在已描述的流程中，此角色没有单独的步骤。'],
+    step: ['шаг', 'қадам', '步骤'], more: ['Все действия этой роли — в разделе «Люди» →', 'Бұл рөлдің барлық әрекеттері — «Адамдар» бөлімінде →', '该角色的全部操作见“人员”部分 →'],
+    close: ['Закрыть', 'Жабу', '关闭'], colon: [': ', ': ', '：']
+  };
+  // Узел: подпись [ru, kk, zh], численность, роли в системе, пометка, стиль, подчинённые / состав отдела.
+  function orgN(label, count, roles, kids, opts) { opts = opts || {}; return { label: label, count: count, roles: roles || [], kids: kids || [], note: opts.note || null, style: opts.style || null, about: opts.about || null }; }
+  var ORG = (function () {
+    var finance = orgN(['Финансовая часть', 'Қаржы бөлімі', '财务部门'], null, null, [
+      orgN(['Главный бухгалтер', 'Бас бухгалтер', '总会计师'], 1, ['chief_accountant'], [
+        orgN(['Финансовый аналитик', 'Қаржы талдаушысы', '财务分析师'], 1, ['financial_analyst']),
+        orgN(['Операторы', 'Операторлар', '操作员'], 2, ['accounting_assistant', 'order_operator']),
+        orgN(['Помощники бухгалтера', 'Бухгалтер көмекшілері', '会计助理'], 2, ['accounting_assistant']),
+        orgN(['Кассир', 'Кассир', '出纳'], null, ['cashier'])
+      ])
+    ], { style: 'unit', about: ['Деньги компании: касса, банк, долги точек, отчёты и пакет документов для 1С.', 'Компания ақшасы: касса, банк, нүктелердің қарызы, есептер және 1С-ке арналған құжаттар пакеті.', '公司资金：收银、银行、门店欠款、报表以及给 1C 的单据包。'] });
+    var logistics = orgN(['Логистическая часть', 'Логистика бөлімі', '物流部门'], null, null, [
+      orgN(['Логист по складу', 'Қойма логисі', '仓储物流专员'], 1, ['logist_warehouse']),
+      orgN(['Логист по доставке', 'Жеткізу логисі', '配送物流专员'], 1, ['head_logistics'], [
+        orgN(['Экспедиторы', 'Экспедиторлар', '随车配送员'], '10*', ['driver']),
+        orgN(['Старший водитель', 'Аға жүргізуші', '资深司机'], null, ['senior_driver'], null, { note: ['Отдельная ставка не утверждена', 'Жеке штат бірлігі бекітілмеген', '独立岗位编制尚未获批'] })
+      ]),
+      orgN(['Логист по холодильникам', 'Тоңазытқыштар логисі', '冷柜物流专员'], 1, ['logist_cooling']),
+      orgN(['Заведующий складом', 'Қойма меңгерушісі', '仓库主管'], 1, ['warehouse_manager'], [
+        orgN(['Кладовщики', 'Қоймашылар', '仓库管理员'], 4, ['warehouse']),
+        orgN(['Комплектовщики', 'Тауар жинақтаушылар', '拣货员'], 6, ['picker']),
+        orgN(['Водители погрузчика', 'Жүк тиегіш жүргізушілері', '叉车司机'], 2, ['forklift_driver']),
+        orgN(['Водитель тягача', 'Тартқыш көлік жүргізушісі', '牵引车司机'], 1, ['truck_driver'])
+      ])
+    ], { style: 'unit', about: ['Склад и доставка: приёмка и выдача товара, рейсы экспедиторов, холодильники в точках.', 'Қойма және жеткізу: тауарды қабылдау және беру, экспедиторлар рейстері, нүктелердегі тоңазытқыштар.', '仓储与配送：收货与发货、随车配送员的配送趟次、门店冷柜。'] });
+    var administration = orgN(['Административная часть · АДМ', 'Әкімшілік бөлім · ӘКІМ', '行政部门'], null, null, [
+      orgN(['HR', 'Персонал жөніндегі маман', '人力资源专员'], 1, ['hr_admin']),
+      orgN(['IT-специалист', 'IT маманы', 'IT 专员'], 1, ['sysadmin']),
+      orgN(['Юрист', 'Заңгер', '法务专员'], null, ['lawyer']),
+      orgN(['Служба безопасности', 'Қауіпсіздік қызметі', '安保部门'], 1, ['security']),
+      orgN(['Маркетинг', 'Маркетинг', '市场营销'], null, ['marketing'])
+    ], { style: 'unit', about: ['Кадры, доступы и техника, право, безопасность и маркетинг.', 'Кадрлар, қолжетімділік пен техника, құқық, қауіпсіздік және маркетинг.', '人事、账号与设备、法务、安保和市场营销。'] });
+    var sales = orgN(['Коммерческий директор', 'Коммерциялық директор', '商务总监'], 1, ['commercial_director'], [
+      orgN(['Руководитель отдела продаж', 'Сату бөлімінің басшысы', '销售部经理'], null, ['head_sales']),
+      orgN(['Аналитик продаж', 'Сату талдаушысы', '销售分析师'], null, ['sales_analyst']),
+      orgN(['Супервайзеры', 'Супервайзерлер', '销售督导'], 3, ['supervisor'], [
+        orgN(['Торговые представители', 'Сауда өкілдері', '销售代表'], 25, ['sales_rep']),
+        orgN(['Мерчендайзеры', 'Мерчандайзерлер', '商品陈列员'], 10, ['merchandiser']),
+        orgN(['Стационарные мерчендайзеры', 'Тұрақты сауда нүктелеріндегі мерчандайзерлер', '驻店商品陈列员'], 10, ['merchandiser_static'])
+      ])
+    ], { style: 'unit' });
+    var territories = orgN(['Территориальные менеджеры', 'Аумақтық менеджерлер', '区域经理'], 5, ['territory_manager'], null,
+      { note: ['Регионы и дистрибьюторы', 'Өңірлер мен дистрибьюторлар', '各地区及经销商'], style: 'unit' });
+    var root = orgN(['Генеральный директор', 'Бас директор', '总经理'], 1, ['ceo'], [
+      orgN(['Финансовый директор', 'Қаржы директоры', '财务总监'], null, ['finance_director'], [finance, logistics, administration], { note: ['Равиль', 'Равиль', '拉维尔'], style: 'lead' }),
+      orgN(['Региональный директор', 'Өңірлік директор', '大区总监'], 1, ['regional_director'], [sales, territories], { style: 'lead' })
+    ]);
+    var all = [], n = 0;
+    (function walk(x, parent) { x.id = 'o' + (n++); x.parent = parent; all.push(x); x.kids.forEach(function (k) { walk(k, x); }); })(root, null);
+    return { root: root, all: all, by: function (id) { return all.filter(function (x) { return x.id === id; })[0]; } };
+  })();
+
   function renderOrgChart(root) {
     var lang = orgLanguage || LANG;
-    function label(translations) { return translations[lang === 'zh-CN' ? 2 : lang === 'kk' ? 1 : 0]; }
+    function label(translations) { return orgPick(translations, lang); }
     var languagePicker = h('div', { class: 'seg sm org-language', role: 'group',
       'aria-label': label(['Язык схемы', 'Сызба тілі', '组织架构语言']), notr: true
     }, [['kk', 'Қазақша'], ['ru', 'Русский'], ['zh-CN', '中文']].map(function (option) {
@@ -1325,67 +1477,27 @@ details.fn summary .chips { margin-top: 6px; }
         }
       }, [option[1]]);
     }));
-    function node(role, count, reports, note, style) {
-      var caption = label(role) + (count == null ? '' : ' · ' + count);
-      return h('li', { class: style === 'unit' ? 'org-unit' : style === 'lead' ? 'org-branch' : null }, [
-        h('span', { class: 'org-node' + (style === 'lead' ? ' org-lead' : ''), notr: true }, [
-          caption, note ? h('small', { text: label(note), notr: true }) : null
-        ]),
-        reports ? h('ul', { class: style === 'lead' ? 'org-units' : 'org-reports' }, reports) : null
+    function nodeBtn(x, extra) {
+      var caption = label(x.label) + (x.count == null ? '' : ' · ' + x.count);
+      return h('button', { type: 'button', class: 'org-node' + (extra || ''), notr: true, 'aria-haspopup': 'dialog', onclick: function () { orgShow(x.id, true); } }, [
+        caption, x.note ? h('small', { text: label(x.note), notr: true }) : null
       ]);
     }
-    var finance = node(['Финансовая часть', 'Қаржы бөлімі', '财务部门'], null, [
-      node(['Главный бухгалтер', 'Бас бухгалтер', '总会计师'], 1, [
-        node(['Финансовый аналитик', 'Қаржы талдаушысы', '财务分析师'], 1),
-        node(['Операторы', 'Операторлар', '操作员'], 2),
-        node(['Помощники бухгалтера', 'Бухгалтер көмекшілері', '会计助理'], 2),
-        node(['Кассир', 'Кассир', '出纳'])
-      ])
-    ], null, 'unit');
-    var logistics = node(['Логистическая часть', 'Логистика бөлімі', '物流部门'], null, [
-      node(['Логист по складу', 'Қойма логисі', '仓储物流专员'], 1),
-      node(['Логист по доставке', 'Жеткізу логисі', '配送物流专员'], 1, [
-        node(['Экспедиторы', 'Экспедиторлар', '随车配送员'], '10*'),
-        node(['Старший водитель', 'Аға жүргізуші', '资深司机'], null, null,
-          ['Отдельная ставка не утверждена', 'Жеке штат бірлігі бекітілмеген', '独立岗位编制尚未获批'])
-      ]),
-      node(['Логист по холодильникам', 'Тоңазытқыштар логисі', '冷柜物流专员'], 1),
-      node(['Заведующий складом', 'Қойма меңгерушісі', '仓库主管'], 1, [
-        node(['Кладовщики', 'Қоймашылар', '仓库管理员'], 4),
-        node(['Комплектовщики', 'Тауар жинақтаушылар', '拣货员'], 6),
-        node(['Водители погрузчика', 'Жүк тиегіш жүргізушілері', '叉车司机'], 2),
-        node(['Водитель тягача', 'Тартқыш көлік жүргізушісі', '牵引车司机'], 1)
-      ])
-    ], null, 'unit');
-    var administration = node(['Административная часть · АДМ', 'Әкімшілік бөлім · ӘКІМ', '行政部门'], null, [
-      node(['HR', 'Персонал жөніндегі маман', '人力资源专员'], 1),
-      node(['IT-специалист', 'IT маманы', 'IT 专员'], 1),
-      node(['Юрист', 'Заңгер', '法务专员']),
-      node(['Служба безопасности', 'Қауіпсіздік қызметі', '安保部门'], 1),
-      node(['Маркетинг', 'Маркетинг', '市场营销'])
-    ], null, 'unit');
-    var sales = node(['Коммерческий директор', 'Коммерциялық директор', '商务总监'], 1, [
-      node(['Руководитель отдела продаж', 'Сату бөлімінің басшысы', '销售部经理']),
-      node(['Аналитик продаж', 'Сату талдаушысы', '销售分析师']),
-      node(['Супервайзеры', 'Супервайзерлер', '销售督导'], 3, [
-        node(['Торговые представители', 'Сауда өкілдері', '销售代表'], 25),
-        node(['Мерчендайзеры', 'Мерчандайзерлер', '商品陈列员'], 10),
-        node(['Стационарные мерчендайзеры', 'Тұрақты сауда нүктелеріндегі мерчандайзерлер', '驻店商品陈列员'], 10)
-      ])
-    ], null, 'unit');
-    var territories = node(['Территориальные менеджеры', 'Аумақтық менеджерлер', '区域经理'], 5, null,
-      ['Регионы и дистрибьюторы', 'Өңірлер мен дистрибьюторлар', '各地区及经销商'], 'unit');
-
+    function node(x) {
+      var style = x.style;
+      return h('li', { class: style === 'unit' ? 'org-unit' : style === 'lead' ? 'org-branch' : null }, [
+        nodeBtn(x, style === 'lead' ? ' org-lead' : ''),
+        x.kids.length ? h('ul', { class: style === 'lead' ? 'org-units' : 'org-reports' }, x.kids.map(node)) : null
+      ]);
+    }
     root.appendChild(h('section', { class: 'main org-chart', lang: lang, 'aria-labelledby': 'org-heading' }, [
       languagePicker,
       h('h2', { id: 'org-heading', text: label(['Организационная структура ESK / ALASU', 'ESK / ALASU ұйымдық құрылымы', 'ESK / ALASU 组织架构']), notr: true }),
       h('p', { class: 'sum', text: label(['Обновлено 22 октября 2026 года', '2026 жылғы 22 қазанда жаңартылды', '更新于 2026 年 10 月 22 日']), notr: true }),
+      h('p', { class: 'org-hint', text: label(ORG_TXT.hint), notr: true }),
       h('ul', null, [h('li', null, [
-        h('span', { class: 'org-node org-ceo', text: label(['Генеральный директор', 'Бас директор', '总经理']) + ' · 1', notr: true }),
-        h('ul', { class: 'org-branches' }, [
-          node(['Финансовый директор', 'Қаржы директоры', '财务总监'], null, [finance, logistics, administration], ['Равиль', 'Равиль', '拉维尔'], 'lead'),
-          node(['Региональный директор', 'Өңірлік директор', '大区总监'], 1, [sales, territories], null, 'lead')
-        ])
+        nodeBtn(ORG.root, ' org-ceo'),
+        h('ul', { class: 'org-branches' }, ORG.root.kids.map(node))
       ])]),
       h('p', { class: 'sum', text: label([
         '* Численность экспедиторов требует уточнения: ранее указано 10, затем 9. Отдельная ставка старшего водителя не утверждена.',
@@ -1393,6 +1505,470 @@ details.fn summary .chips { margin-top: 6px; }
         '* 随车配送员人数待确认：先前标为 10 人，后改为 9 人。资深司机的独立岗位编制尚未获批。'
       ]), notr: true })
     ]));
+    if (orgOpen && !panel.hidden && !state.table) orgShow(orgOpen, false);
+  }
+  // Карточка сотрудника / отдела в боковой панели (та же панель, что у карточки таблицы).
+  function orgShow(id, fresh) {
+    var x = ORG.by(id);
+    if (!x) return;
+    var lang = orgLanguage || LANG;
+    function L(t) { return orgPick(t, lang); }
+    function T(s) { return orgTx(s, lang); }
+    if (fresh) { if (!orgOpen || panel.hidden) lastFocus = document.activeElement; orgRoleIdx = 0; }
+    orgOpen = id; state.table = null;
+    if (orgRoleIdx >= x.roles.length) orgRoleIdx = 0;
+    function personOf(n) { while (n && !n.roles.length) n = n.parent; return n; }
+    function deptOf(n) { while (n && n.roles.length) n = n.parent; return n; }
+    function link(n) {
+      return h('button', { type: 'button', class: 'chip plain', notr: true, onclick: function () { orgShow(n.id, false); } }, [L(n.label) + (n.count == null ? '' : ' · ' + n.count)]);
+    }
+    function blk(title, kids) { return h('div', { class: 'blk' }, [h('h3', { notr: true, text: L(title) })].concat(kids)); }
+    function list(items) { return h('ul', { class: 'org-list', notr: true }, items.map(function (s) { return h('li', { notr: true, text: T(s) }); })); }
+    panel.textContent = '';
+    panel.setAttribute('lang', lang);
+    var sub = h('div', { class: 'sub' }, []);
+    if (x.count != null) sub.appendChild(h('span', { class: 'tag', notr: true, text: L(ORG_TXT.staff) + L(ORG_TXT.colon) + x.count }));
+    var dp = x.roles.length ? deptOf(x.parent) : null;
+    if (dp && dp.parent) sub.appendChild(h('span', { class: 'tag', notr: true, text: L(dp.label) }));
+    var head = h('div', { class: 'panel-head' }, [
+      h('div', { class: 'h' }, [h('h2', { id: 'panel-title', notr: true, text: L(x.label) }), sub]),
+      h('button', { type: 'button', class: 'x', id: 'panel-close', 'aria-label': L(ORG_TXT.close), notr: true, onclick: closePanel }, ['×'])
+    ]);
+    var body = h('div', { class: 'panel-body' });
+    if (x.note) body.appendChild(h('p', { class: 'note', notr: true, text: L(x.note) }));
+    if (!x.roles.length) {
+      // отдел
+      if (x.about) body.appendChild(blk(ORG_TXT.what, [h('p', { notr: true, text: L(x.about) })]));
+      var boss0 = personOf(x.parent);
+      if (boss0) body.appendChild(blk(ORG_TXT.boss, [h('div', { class: 'chips' }, [link(boss0)])]));
+      body.appendChild(blk(ORG_TXT.members, [h('div', { class: 'chips' }, x.kids.map(link))]));
+    } else {
+      var boss = personOf(x.parent), kids = [];
+      (function collect(n) { n.kids.forEach(function (k) { if (k.roles.length) kids.push(k); else collect(k); }); })(x);
+      var place = [];
+      if (boss) place.push(h('p', { class: 'org-k', notr: true, text: L(ORG_TXT.boss) }), h('div', { class: 'chips' }, [link(boss)]));
+      if (dp && dp.parent) place.push(h('p', { class: 'org-k', notr: true, text: L(ORG_TXT.dept) }), h('div', { class: 'chips' }, [link(dp)]));
+      if (kids.length) place.push(h('p', { class: 'org-k', notr: true, text: L(ORG_TXT.subs) }), h('div', { class: 'chips' }, kids.map(link)));
+      if (place.length) body.appendChild(blk(ORG_TXT.place, place));
+      if (x.roles.length > 1) {
+        body.appendChild(h('div', { class: 'blk' }, [h('p', { class: 'muted', notr: true, text: L(ORG_TXT.two) }),
+          h('div', { class: 'seg sm org-roles', role: 'group', notr: true }, x.roles.map(function (c, i) {
+            return h('button', { type: 'button', notr: true, 'aria-pressed': String(i === orgRoleIdx), onclick: function () { orgRoleIdx = i; orgShow(id, false); } }, [T((roleBy[c] || {}).name_ru || c)]);
+          }))]));
+      }
+      var code = x.roles[orgRoleIdx], r = roleBy[code];
+      if (r) {
+        body.appendChild(blk(ORG_TXT.role, [h('p', { notr: true }, [h('b', { notr: true, text: T(r.name_ru) })])]));
+        body.appendChild(blk(ORG_TXT.what, [h('p', { notr: true, text: T(r.about_ru) }),
+          (r.can_ru || []).length ? h('p', { class: 'org-k', notr: true, text: L(ORG_TXT.can) }) : null, (r.can_ru || []).length ? list(r.can_ru) : null,
+          (r.cannot_ru || []).length ? h('p', { class: 'org-k no', notr: true, text: L(ORG_TXT.cannot) }) : null, (r.cannot_ru || []).length ? list(r.cannot_ru) : null]));
+        // чем пользуется: телефон / сайт и экраны, до которых доходят его действия
+        var scr = { phone: [], web: [] }, seen = {};
+        (roleFns[code] || []).forEach(function (f) {
+          var k = pathTo[f.channel + '|' + f.path], it = k && scrItem[k];
+          if (!it || seen[k] || (it.kind !== 'phone' && it.kind !== 'web')) return;
+          if (/^(Вход|Ещё|Все экраны|В фоне)/.test(it.title)) return;
+          seen[k] = 1; scr[it.kind].push({ key: k, it: it });
+        });
+        var useKids = [h('p', { class: 'org-k', notr: true, text: L(ORG_TXT.where) }), h('div', { class: 'chips' }, (r.works_on || []).filter(function (c) { return CH[c]; }).map(function (c) {
+          return h('span', { class: 'ch', notr: true }, [chSvg(c), h('span', { notr: true, text: T(CH[c].label) })]);
+        }))];
+        [['phone', ORG_TXT.phone], ['web', ORG_TXT.web]].forEach(function (p) {
+          if (!scr[p[0]].length) return;
+          useKids.push(h('p', { class: 'org-k', notr: true, text: L(p[1]) }), h('div', { class: 'chips' }, scr[p[0]].map(function (s) {
+            var t = (s.it.parent && p[0] === 'web' ? T(s.it.parent) + ' → ' : '') + T(s.it.title);
+            return h('button', { type: 'button', class: 'chip plain', notr: true, onclick: function () { state.scrKind = p[0]; state.scrKey = s.key; closePanel(); setView('screens'); } }, [t]);
+          })));
+        });
+        if (!scr.phone.length && !scr.web.length) useKids.push(h('p', { class: 'muted', notr: true, text: L(ORG_TXT.noScr) }));
+        if (r.scope_ru) useKids.push(h('p', { class: 'org-k', notr: true, text: L(ORG_TXT.sees) }), h('p', { notr: true, text: T(r.scope_ru) }));
+        body.appendChild(blk(ORG_TXT.use, useKids));
+        // за что отвечает: шаги процессов, где роль — исполнитель
+        var byFlow = {}, order = [];
+        (roleSteps[code] || []).forEach(function (s) { if (!byFlow[s.flow.id]) { byFlow[s.flow.id] = { flow: s.flow, steps: [] }; order.push(s.flow.id); } byFlow[s.flow.id].steps.push(s.step); });
+        var respKids = [];
+        if (order.length) {
+          respKids.push(h('p', { class: 'muted', notr: true, text: L(ORG_TXT.respIntro) }));
+          order.forEach(function (fid) {
+            var g = byFlow[fid];
+            respKids.push(h('p', { class: 'org-k', notr: true, text: T(g.flow.title) }));
+            respKids.push(h('div', { class: 'linkrow' }, g.steps.map(function (i) {
+              return h('button', { type: 'button', notr: true, onclick: function () { closePanel(); openFlow(fid, i); } }, [
+                h('span', { notr: true, text: T(g.flow.steps[i].title) }), h('span', { class: 'muted', notr: true, text: L(ORG_TXT.step) + ' ' + (i + 1) })
+              ]);
+            })));
+          });
+        } else respKids.push(h('p', { class: 'muted', notr: true, text: L(ORG_TXT.noResp) }));
+        body.appendChild(blk(ORG_TXT.resp, respKids));
+        body.appendChild(h('div', { class: 'blk' }, [h('button', { type: 'button', class: 'lbtn', notr: true, onclick: function () { state.role = code; closePanel(); setView('people'); } }, [L(ORG_TXT.more)])]));
+      }
+    }
+    panel.appendChild(head); panel.appendChild(body);
+    panel.hidden = false; scrim.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    body.scrollTop = 0;
+    if (fresh) document.getElementById('panel-close').focus();
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && orgOpen && !panel.hidden && !state.table) closePanel(); });
+
+  // ---- вид: схема процесса с доски в офисе. Блок нажимается — рядом объяснение на трёх языках.
+  // Надписи на схеме — как на доске (сверено с фото); пояснения: что происходит и как это в Alasu.
+  function schL(t) { return t == null ? '' : typeof t === 'string' ? t : (t[LANG === 'zh-CN' ? 2 : LANG === 'kk' ? 1 : 0] || t[0] || ''); }
+  var SCH = {
+    view: [145, 240, 1210, 725],
+    nodes: [
+      { id: 'm', n: 1, x: 814, y: 370, w: 110, h: 92, t: 'role', label: 'М', size: 42,
+        nm: ['магазин', 'дүкен', '门店'],
+        what: ['С магазина процесс начинается и им же заканчивается. Магазин делает заказ торговому представителю (стрелка ①, рядом написано «500»). В конце экспедитор привозит товар сюда: магазин принимает его или отказывается («НЕТ») и платит одним из способов из блока «Оплата». Полученные деньги идут в кассу.',
+          'Процесс дүкеннен басталып, дүкенде аяқталады. Дүкен сауда өкіліне тапсырыс береді (① нұсқары, жанында «500» деп жазылған). Соңында экспедитор тауарды осында әкеледі: дүкен оны қабылдайды немесе бас тартады («НЕТ») және «Төлем» блогындағы тәсілдердің бірімен төлейді. Алынған ақша кассаға түседі.',
+          '流程从门店开始，也在门店结束。门店向销售代表下单（箭头 ①，旁边写着“500”）。最后随车配送员把货送到这里：门店收货或拒收（“НЕТ”），并用“付款”框中的一种方式付款。收到的钱交到收银处。'],
+        sys: ['В Alasu это торговая точка: по ней видны визиты торгового представителя, заказы, доставки, долг и оплаты. Заказ оформляется во время визита.',
+          'Alasu-да бұл — сауда нүктесі: онда сауда өкілінің визиттері, тапсырыстар, жеткізулер, қарыз бен төлемдер көрінеді. Тапсырыс визит кезінде рәсімделеді.',
+          '在 Alasu 中这就是销售网点：可以看到销售代表的拜访、订单、配送、欠款和付款。订单在拜访门店时录入。'],
+        ask: ['Что значит «500» у стрелки ①: сумма, количество или минимальный заказ?',
+          '① нұсқарының жанындағы «500» нені білдіреді: сома ма, саны ма, әлде ең аз тапсырыс па?',
+          '箭头 ① 旁的“500”指什么：金额、数量，还是最低起订量？'],
+        links: [['f', 'order-to-cash', 0]] },
+      { id: 'tp', n: 2, x: 530, y: 379, w: 180, h: 92, t: 'role', label: 'ТП', size: 42,
+        nm: ['торговый представитель', 'сауда өкілі', '销售代表'], cap: ['торг. представитель', 'сауда өкілі', '销售代表'],
+        what: ['Принимает заказ магазина и передаёт его оператору (стрелка ②). Работает в поле, по своему маршруту.',
+          'Дүкеннің тапсырысын қабылдап, операторға береді (② нұсқары). Далада, өз маршруты бойынша жұмыс істейді.',
+          '接收门店的订单并转交给订单操作员（箭头 ②）。在外按自己的路线跑店。'],
+        sys: ['В Alasu торговый представитель обычно сам оформляет заказ в телефоне во время визита. Если точка звонит в офис, заказ вводит оператор, но торговый представитель в заказе всё равно указывается.',
+          'Alasu-да сауда өкілі әдетте тапсырысты визит кезінде телефонда өзі рәсімдейді. Нүкте кеңсеге қоңырау шалса, тапсырысты оператор енгізеді, бірақ онда сауда өкілі бәрібір көрсетіледі.',
+          '在 Alasu 中，销售代表通常在拜访时用手机自己下单。若门店打电话到办公室，则由订单操作员录入，但订单中仍需填写销售代表。'],
+        links: [['r', 'sales_rep'], ['f', 'order-to-cash', 1]] },
+      { id: 'op', n: 3, x: 285, y: 360, w: 120, h: 84, t: 'role', label: 'О', size: 42,
+        nm: ['оператор заказов', 'тапсырыс операторы', '订单操作员'], cap: ['оператор', 'оператор', '订单操作员'],
+        what: ['Получает заказ от торгового представителя и проверяет его — это первый этап проверки. Заказ, по которому нужно решение, передаёт супервайзеру и получает ответ обратно («2 ЭТАП»). Проверенный заказ уходит дальше двумя ветками: на склад и логисту.',
+          'Сауда өкілінен тапсырысты алып, тексереді — бұл тексерудің бірінші кезеңі. Шешім қажет тапсырысты супервайзерге беріп, жауабын кері алады («2 ЭТАП»). Тексерілген тапсырыс әрі қарай екі тармақпен кетеді: қоймаға және логистке.',
+          '从销售代表处接收订单并检查——这是第一道检查。需要决定的订单交给销售督导，并取回答复（“2 ЭТАП”）。检查通过的订单分两路继续：发往仓库和物流专员。'],
+        sys: ['В Alasu есть роль «Оператор заказов»: вводит на сайте заказ по звонку (с привязкой к торговому представителю и звонку) и может отменить свой ошибочный заказ до рейса. При создании заказа Alasu сам проверяет минимальную цену, чёрный список точки и долг; если что-то не так, заказ блокируется и заводится нарушение.',
+          'Alasu-да «Тапсырыс операторы» рөлі бар: қоңырау бойынша тапсырысты сайтта енгізеді (сауда өкілі мен қоңырауға байланыстырып) және өз қате тапсырысын рейске дейін болдырмай алады. Тапсырыс жасалғанда Alasu ең төменгі бағаны, нүктенің қара тізімін және қарызды өзі тексереді; бірдеңе дұрыс болмаса, тапсырыс бұғатталып, бұзушылық тіркеледі.',
+          'Alasu 中有“订单操作员”角色：在网站上录入来电订单（关联销售代表和来电记录），并可在装车出发前取消自己录错的订单。创建订单时，Alasu 会自动检查最低价格、门店黑名单和欠款；如有问题，订单会被冻结并登记违规。'],
+        links: [['r', 'order_operator'], ['f', 'operator-order', 0]] },
+      { id: 'super', n: 4, x: 250, y: 530, w: 174, h: 72, t: 'role', label: 'СУП-ЕР', size: 26,
+        nm: ['супервайзер', 'супервайзер', '销售督导'],
+        what: ['Второй этап проверки. Оператор передаёт супервайзеру заказ, по которому нужно решение, а супервайзер возвращает решение оператору (стрелка «2 ЭТАП»).',
+          'Тексерудің екінші кезеңі. Шешім қажет тапсырысты оператор супервайзерге береді, ал супервайзер шешімді операторға қайтарады («2 ЭТАП» нұсқары).',
+          '第二道检查。需要决定的订单由操作员交给销售督导，督导再把决定交回操作员（箭头“2 ЭТАП”）。'],
+        sys: ['В Alasu супервайзер ведёт команду торговых представителей: видит их визиты и заказы, разбирает нарушения, в том числе по заблокированным заказам. Отдельного шага «супервайзер подтверждает заказ» в системе сейчас нет — это предложение со схемы.',
+          'Alasu-да супервайзер сауда өкілдерінің командасын басқарады: олардың визиттері мен тапсырыстарын көреді, бұзушылықтарды, соның ішінде бұғатталған тапсырыстар бойынша, қарайды. Жүйеде қазір «супервайзер тапсырысты растайды» деген бөлек қадам жоқ — бұл сызбадағы ұсыныс.',
+          '在 Alasu 中，销售督导管理销售代表团队：查看他们的拜访和订单，处理违规（包括订单被冻结产生的违规）。系统目前没有单独的“督导确认订单”步骤——这是流程图提出的设想。'],
+        ask: ['Какие заказы идут на второй этап: все или только проблемные (цена, долг, лимит)?',
+          'Екінші кезеңге қандай тапсырыстар түседі: бәрі ме, әлде тек мәселелілері ме (баға, қарыз, лимит)?',
+          '哪些订单进入第二道检查：全部订单，还是只有有问题的（价格、欠款、额度）？'],
+        links: [['r', 'supervisor'], ['f', 'control-incident', 0]] },
+      { id: 'warehouse', n: 5, x: 320, y: 650, w: 176, h: 72, t: 'log', label: 'СКЛАД', size: 26,
+        nm: ['склад', 'қойма', '仓库'], cap: [null, 'қойма', '仓库'],
+        what: ['Получает проверенный заказ от оператора. Здесь заказ собирают («Сборка») и выдают товар экспедитору. Сюда же возвращается товар, от которого отказался магазин («возврат»).',
+          'Тексерілген тапсырысты оператордан алады. Мұнда тапсырыс жиналады («Сборка») және тауар экспедиторға беріледі. Дүкен бас тартқан тауар да осында қайтады («возврат»).',
+          '从订单操作员处接收检查通过的订单。仓库在这里拣货（“Сборка”）并把货交给随车配送员。门店拒收的货也退回这里（“возврат”）。'],
+        sys: ['В Alasu склад работает по листу погрузки, который появляется, когда логист планирует рейс: кладовщик собирает товар, отмечает фактическое количество и нажимает «Выдал».',
+          'Alasu-да қойма логист рейсті жоспарлағанда пайда болатын тиеу парағы бойынша жұмыс істейді: қоймашы тауарды жинап, нақты санын белгілейді және «Выдал» батырмасын басады.',
+          '在 Alasu 中，仓库按装车单作业，装车单在物流专员排好配送趟次时生成：仓管员拣货、填写实际数量，然后点击“Выдал”（已发出）。'],
+        links: [['r', 'warehouse'], ['f', 'order-to-cash', 3]] },
+      { id: 'assembly', n: 6, x: 246, y: 770, w: 150, h: 66, t: 'log', label: 'Сборка', size: 26, board: 'сборка',
+        nm: ['сборка заказа', 'тапсырысты жинау', '订单拣货'], cap: [null, 'жинау', '拣货'],
+        what: ['Товар собирают по заказу. Двойная стрелка с «Эксп»: экспедитор пересчитывает собранный товар и принимает его, а при расхождении вопрос возвращается на сборку.',
+          'Тауар тапсырыс бойынша жиналады. «Эксп»-пен қос нұсқар: экспедитор жиналған тауарды қайта санап, қабылдайды, ал сәйкессіздік болса, мәселе қайтадан жинауға оралады.',
+          '按订单拣货。与“Эксп”之间是双向箭头：随车配送员清点拣好的货并签收；数量不符时退回拣货环节处理。'],
+        sys: ['В Alasu кладовщик или комплектовщик собирает товар по листу погрузки, а экспедитор в телефоне подтверждает, что принял его. В этот момент уменьшается остаток склада и создаётся накладная.',
+          'Alasu-да қоймашы немесе жинақтаушы тауарды тиеу парағы бойынша жинайды, ал экспедитор телефонда оны қабылдағанын растайды. Осы сәтте қойма қалдығы азаяды және жүкқұжат жасалады.',
+          '在 Alasu 中，仓管员或拣货员按装车单拣货，随车配送员在手机上确认收货。此时仓库库存减少，并生成送货单。'],
+        links: [['r', 'picker'], ['f', 'order-to-cash', 4]] },
+      { id: 'logist', n: 7, x: 507, y: 680, w: 177, h: 72, t: 'log', label: 'ЛОГИСТ', size: 26,
+        nm: ['логист по доставке', 'жеткізу логисі', '配送物流专员'], cap: ['по доставке', 'жеткізу логисі', '配送物流'],
+        what: ['Получает заказ от оператора и планирует доставку: какие адреса, в каком порядке, какая машина и какой экспедитор. К логисту на доске также идёт стрелка от блока «Оплата» — похоже, он должен видеть, как прошла оплата на точках.',
+          'Тапсырысты оператордан алып, жеткізуді жоспарлайды: қандай мекенжайлар, қай ретпен, қай көлік және қай экспедитор. Тақтада логистке «Төлем» блогынан да нұсқар келеді — ол нүктелердегі төлем қалай өткенін көруі керек сияқты.',
+          '从订单操作员处接收订单并安排配送：送哪些地址、按什么顺序、用哪辆车、由哪位随车配送员送。白板上“付款”框也有一条箭头指向物流专员——看来他需要了解各门店的收款情况。'],
+        sys: ['В Alasu логист собирает рейс из подтверждённых заказов: склад отгрузки, машина, экспедитор, порядок остановок. Из рейса создаётся лист погрузки для склада. Логист же ведёт недовозы и возвраты.',
+          'Alasu-да логист расталған тапсырыстардан рейс құрады: жөнелту қоймасы, көлік, экспедитор, аялдамалар реті. Рейстен қоймаға арналған тиеу парағы жасалады. Жеткізілмеген тауарлар мен қайтаруларды да логист жүргізеді.',
+          '在 Alasu 中，物流专员用已确认的订单组建配送趟次：发货仓库、车辆、随车配送员、停靠顺序。趟次会生成给仓库的装车单。少送和退货也由物流专员跟进。'],
+        ask: ['Что означает стрелка «Оплата → ЛОГИСТ»?',
+          '«Төлем → ЛОГИСТ» нұсқары нені білдіреді?',
+          '“付款 → ЛОГИСТ”这条箭头是什么意思？'],
+        links: [['r', 'head_logistics'], ['f', 'order-to-cash', 2]] },
+      { id: 'address', n: 8, x: 490, y: 790, w: 138, h: 66, t: 'log', label: 'Адрес', size: 26,
+        nm: ['адреса доставки', 'жеткізу мекенжайлары', '配送地址'], cap: ['маршрут', 'мекенжай', '地址与路线'],
+        what: ['Логист определяет адреса и маршрут; с ними заказ переходит к экспедитору.',
+          'Логист мекенжайлар мен маршрутты анықтайды; тапсырыс солармен бірге экспедиторға өтеді.',
+          '物流专员确定地址和路线，订单连同这些信息交给随车配送员。'],
+        sys: ['В Alasu это порядок остановок в рейсе. В пути телефон экспедитора пишет трек, а логист видит экспедиторов на карте.',
+          'Alasu-да бұл — рейстегі аялдамалар реті. Жолда экспедитордың телефоны тректі жазып отырады, ал логист экспедиторларды картадан көреді.',
+          '在 Alasu 中这就是配送趟次的停靠顺序。途中随车配送员的手机记录行驶轨迹，物流专员可在地图上看到配送员。'],
+        links: [['f', 'order-to-cash', 5]] },
+      { id: 'exp', n: 9, x: 490, y: 892, w: 150, h: 70, t: 'log', label: 'Эксп', size: 26, board: 'ЭКСП',
+        nm: ['экспедитор', 'экспедитор', '随车配送员'],
+        what: ['Принимает собранный товар со склада, получает адреса от логиста и везёт заказ в магазин (длинная стрелка к «М»). На точке отмечает, что доставлено, и принимает оплату.',
+          'Қоймадан жиналған тауарды қабылдайды, логисттен мекенжайларды алады және тапсырысты дүкенге апарады («М»-ге ұзын нұсқар). Нүктеде не жеткізілгенін белгілеп, төлемді қабылдайды.',
+          '从仓库接收拣好的货，从物流专员处拿到地址，把订单送到门店（指向“М”的长箭头）。在门店登记实际送达情况并收款。'],
+        sys: ['В Alasu весь рейс экспедитора — в телефоне: принять товар, начать рейс, отметить исход по каждой точке и оплату (наличные, перевод, Kaspi QR), завершить рейс и заявить сумму наличных.',
+          'Alasu-да экспедитордың бүкіл рейсі телефонда: тауарды қабылдау, рейсті бастау, әр нүкте бойынша нәтиже мен төлемді белгілеу (қолма-қол, аударым, Kaspi QR), рейсті аяқтап, қолма-қол ақша сомасын мәлімдеу.',
+          '在 Alasu 中，随车配送员的整趟配送都在手机上完成：接货、开始配送、逐个门店登记结果和付款（现金、转账、Kaspi QR），结束配送并申报现金金额。'],
+        links: [['r', 'driver'], ['f', 'order-to-cash', 6]] },
+      { id: 'no', n: 10, x: 592, y: 496, w: 110, h: 70, t: 'pay', label: 'НЕТ', size: 26,
+        nm: ['отказ магазина', 'дүкеннің бас тартуы', '门店拒收'], cap: ['отказ', 'бас тарту', '拒收'],
+        title: ['НЕТ — магазин не принял', 'НЕТ — дүкен қабылдамады', 'НЕТ — 门店拒收'],
+        what: ['Ветка отказа: магазин не принимает товар — полностью или частично. Непринятый товар оформляется как возврат и едет обратно на склад.',
+          'Бас тарту тармағы: дүкен тауарды толық немесе ішінара қабылдамайды. Қабылданбаған тауар қайтарым ретінде рәсімделіп, қоймаға қайтып барады.',
+          '拒收分支：门店全部或部分不收货。未收下的货登记为退货，运回仓库。'],
+        sys: ['В Alasu экспедитор отмечает частичную доставку или отказ. Недовезённое можно довезти повторной доставкой — это отдельный процесс.',
+          'Alasu-да экспедитор ішінара жеткізуді немесе бас тартуды белгілейді. Жеткізілмей қалғанын қайта жеткізумен апаруға болады — бұл бөлек процесс.',
+          '在 Alasu 中，随车配送员登记部分送达或拒收。没送到的部分可以通过再次配送补送——这是单独的流程。'],
+        ask: ['«НЕТ» — это отказ от товара или отказ платить?',
+          '«НЕТ» — тауардан бас тарту ма, әлде төлеуден бас тарту ма?',
+          '“НЕТ”是拒收货物，还是拒绝付款？'],
+        links: [['f', 'outlet-return', 0], ['f', 'redelivery-correction', 0]] },
+      { id: 'return', n: 11, x: 590, y: 572, w: 124, h: 56, t: 'note', label: 'возврат', size: 20,
+        nm: ['возврат на склад', 'қоймаға қайтару', '退回仓库'], cap: [null, 'қайтарым', '退货'],
+        title: ['Возврат на склад', 'Қоймаға қайтару', '退回仓库'],
+        chip: ['возврат', 'возврат (қайтарым)', 'возврат（退货）'],
+        what: ['Товар, от которого отказался магазин, возвращается на склад (стрелка от «возврат» к «СКЛАД»).',
+          'Дүкен бас тартқан тауар қоймаға қайтарылады («возврат»-тан «СКЛАД»-қа нұсқар).',
+          '门店拒收的货退回仓库（从“возврат”指向“СКЛАД”的箭头）。'],
+        sys: ['В Alasu склад принимает возврат с рейса и делит его на годный товар и брак. Брак попадает в черновик списания, списание утверждают.',
+          'Alasu-да қойма рейстен келген қайтарымды қабылдап, жарамды тауар мен ақауға бөледі. Ақау есептен шығару жобасына түседі, есептен шығаруды бекітеді.',
+          '在 Alasu 中，仓库接收配送退回的货，分成良品和次品。次品进入报废草稿，报废需要审批。'],
+        links: [['f', 'outlet-return', 2]] },
+      { id: 'cash', n: 12, x: 735, y: 622, w: 134, h: 70, t: 'pay', label: 'КАССА', size: 26,
+        nm: ['касса', 'касса', '收银'], cap: [null, null, '收银'],
+        what: ['Деньги, полученные в магазине, сдаются в кассу (стрелка от «М»).',
+          'Дүкеннен алынған ақша кассаға тапсырылады («М»-нен нұсқар).',
+          '在门店收到的钱交到收银处（来自“М”的箭头）。'],
+        sys: ['В Alasu кассир принимает наличные от экспедитора и вводит приходный кассовый ордер; ордер утверждает второй человек — финансовый директор или главный бухгалтер.',
+          'Alasu-да кассир экспедитордан қолма-қол ақшаны қабылдап, кіріс кассалық ордерін енгізеді; ордерді екінші адам — қаржы директоры немесе бас бухгалтер бекітеді.',
+          '在 Alasu 中，出纳接收随车配送员交来的现金并录入收款单；收款单由第二个人——财务总监或总会计师审批。'],
+        links: [['r', 'cashier'], ['f', 'order-to-cash', 8]] },
+      { id: 'payment', n: 13, x: 1120, y: 500, w: 440, h: 285, t: 'pay', label: 'ОПЛАТА', pay: true,
+        lines: ['НАЛ — бел / чер', 'КОНС — дебит 14 дн.', 'QR — бел'],
+        nm: ['способы оплаты', 'төлеу тәсілдері', '付款方式'], board: 'НАЛ — бел / чер · КОНС — дебит — 14 дн. · QR — бел',
+        title: ['Оплата — способы оплаты', 'Төлем — төлеу тәсілдері', '付款 — 付款方式'],
+        chip: ['Оплата', 'Төлем', '付款'], head: ['ОПЛАТА', 'ТӨЛЕМ', '付款'],
+        what: ['Как магазин рассчитывается за товар. Блок связан с «М», от него идёт стрелка к логисту.',
+          'Дүкен тауар үшін қалай есеп айырысады. Блок «М»-мен байланысқан, одан логистке нұсқар шығады.',
+          '门店如何为货物付款。此框与“М”相连，并有一条箭头指向物流专员。'],
+        items: [
+          ['НАЛ — наличные. Рядом написано «бел / чер».', 'НАЛ — қолма-қол ақша. Жанында «бел / чер» деп жазылған.', 'НАЛ — 现金，旁边写着“бел / чер”（白 / 黑）。'],
+          ['КОНС — консигнация: «дебит — 14 дн.», то есть товар сразу, а оплата в течение 14 дней (долг точки).', 'КОНС — консигнация: «дебит — 14 дн.», яғни тауар бірден беріледі, ал төлем 14 күн ішінде (нүктенің қарызы).', 'КОНС — 寄售：“дебит — 14 дн.”，即先交货、14 天内付款（记为门店欠款）。'],
+          ['QR — оплата по QR-коду (Kaspi QR). Рядом написано «бел».', 'QR — QR-код арқылы төлем (Kaspi QR). Жанында «бел» деп жазылған.', 'QR — 扫码付款（Kaspi QR），旁边写着“бел”（白）。']
+        ],
+        sys: ['В Alasu экспедитор отдельно записывает наличные, перевод и Kaspi QR. Перевод и QR не считаются полученными сразу: бухгалтерия сверяет их с выпиской банка или Kaspi и только потом подтверждает. Для оплаты с отсрочкой у точки есть «кредитные условия» — лимит и срок оплаты в днях (их меняют финансовый или коммерческий директор); «14 дн.» со схемы — такой срок. Отдельного вида оплаты «консигнация» нет.',
+          'Alasu-да экспедитор қолма-қол ақшаны, аударымды және Kaspi QR-ды бөлек жазады. Аударым мен QR бірден алынды деп есептелмейді: бухгалтерия оларды банк немесе Kaspi көшірмесімен салыстырып, содан кейін ғана растайды. Кейінге қалдырылған төлем үшін нүктенің «несие шарттары» бар — лимит және күнмен төлем мерзімі (оларды қаржы немесе коммерциялық директор өзгертеді); сызбадағы «14 дн.» — осындай мерзім. «Консигнация» деген бөлек төлем түрі жоқ.',
+          '在 Alasu 中，随车配送员分别登记现金、转账和 Kaspi QR。转账和 QR 不会立即算作到账：财务要与银行或 Kaspi 流水核对后才确认。对于延期付款，门店有“信用条件”——额度和以天计的付款期限（由财务总监或商务总监修改）；图中的“14 дн.”就是这样的期限。系统没有单独的“寄售”付款方式。'],
+        ask: ['Что значат «бел / чер» и «бел»: белый и чёрный список точек или «белые» (через учёт) и «чёрные» деньги? Срок 14 дней — для всех точек?',
+          '«бел / чер» және «бел» нені білдіреді: нүктелердің ақ және қара тізімі ме, әлде «ақ» (есеп арқылы өтетін) және «қара» ақша ма? 14 күн мерзімі барлық нүктеге ме?',
+          '“бел / чер”和“бел”指什么：门店的白名单和黑名单，还是“白”（走账）和“黑”的钱？14 天账期是否适用于所有门店？'],
+        links: [['f', 'noncash-payment', 0], ['f', 'outlet-debt', 0]] }
+    ],
+    // Точки — кубическая кривая как на доске; концы сами подрезаются по краю блоков.
+    edges: [
+      { a: 'm', b: 'tp', p: [[790, 330], [740, 250], [640, 255], [580, 340]], lb: '500 ①', lp: [690, 262] },
+      { a: 'tp', b: 'op', p: [[478, 345], [426, 292], [377, 303], [330, 340]], lb: '②', lp: [409, 286] },
+      { a: 'op', b: 'super', p: [[290, 395], [292, 437], [272, 459], [258, 505]] },
+      { a: 'super', b: 'op', p: [[216, 505], [216, 451], [236, 423], [252, 395]], lb: '2 ЭТАП', lp: [200, 446] },
+      { a: 'op', b: 'warehouse', p: [[308, 395], [357, 458], [360, 546], [330, 625]] },
+      { a: 'op', b: 'logist', p: [[335, 371], [420, 400], [464, 510], [482, 655]] },
+      { a: 'warehouse', b: 'assembly', p: [[293, 682], [281, 706], [270, 721], [255, 745]], sec: true, na: true },
+      { a: 'warehouse', b: 'exp', p: [[354, 680], [342, 760], [352, 840], [425, 895]], sec: true, na: true },
+      { a: 'logist', b: 'address', p: [[502, 705], [500, 728], [495, 744], [492, 765]] },
+      { a: 'address', b: 'exp', p: [[490, 815], [490, 831], [490, 845], [490, 865]] },
+      { a: 'assembly', b: 'exp', p: [[231, 795], [230, 940], [392, 991], [458, 916]], both: true },
+      { a: 'exp', b: 'm', p: [[558, 889], [699, 860], [770, 552], [795, 405]] },
+      { a: 'no', b: 'm', p: [[640, 494], [714, 520], [695, 438], [768, 405]], sec: true },
+      { a: 'no', b: 'return', p: [[592, 525], [592, 535], [590, 542], [590, 552]], sec: true, na: true },
+      { a: 'return', b: 'warehouse', p: [[535, 568], [475, 568], [452, 618], [400, 640]] },
+      { a: 'm', b: 'cash', p: [[790, 405], [768, 470], [770, 545], [748, 600]], sec: true },
+      { a: 'm', b: 'payment', p: [[855, 400], [880, 450], [885, 495], [910, 505]], sec: true, na: true },
+      { a: 'payment', b: 'logist', p: [[960, 630], [930, 745], [700, 750], [590, 700]], sec: true }
+    ]
+  };
+  var SCH_TXT = {
+    tab: ['Схема процесса', 'Процесс сызбасы', '业务流程图'],
+    intro: ['Схема с доски в офисе: как заказ идёт от магазина через оператора, склад и логиста к доставке и оплате. Нажмите на любой блок, чтобы увидеть объяснение, или идите по шагам кнопкой «Далее».',
+      'Кеңседегі тақтадағы сызба: тапсырыс дүкеннен оператор, қойма және логист арқылы жеткізуге және төлемге қалай жетеді. Түсіндірмені көру үшін кез келген блокты басыңыз немесе «Келесі» батырмасымен ретімен жүріңіз.',
+      '办公室白板上的流程图：订单如何从门店经订单操作员、仓库和物流专员，走到配送和付款。点击任一方框查看说明，或用“下一步”按顺序浏览。'],
+    note: ['Надписи на схеме — как на доске (сверено с фото). Где смысл неясен, в объяснении есть пункт «Нужно уточнить».',
+      'Сызбадағы жазулар тақтадағыдай (фотомен салыстырылды). Мағынасы анық емес жерлерде түсіндірмеде «Нақтылау керек» деген бөлім бар.',
+      '图中文字与白板一致（已对照照片）。含义不明之处，说明中列有“待确认”。'],
+    aria: ['Схема процесса: от заказа магазина до оплаты', 'Процесс сызбасы: дүкен тапсырысынан төлемге дейін', '业务流程图：从门店下单到付款'],
+    keyRole: ['роли', 'рөлдер', '角色'], keyLog: ['склад и доставка', 'қойма және жеткізу', '仓储与配送'], keyPay: ['деньги и отказ', 'ақша және бас тарту', '资金与拒收'],
+    keyNote: ['пометки на доске', 'тақтадағы белгілер', '白板注释'], keyMain: ['основной путь', 'негізгі жол', '主流程'], keySec: ['дополнительная связь', 'қосымша байланыс', '辅助连线'],
+    keyNum: ['номер — порядок шагов', 'нөмір — қадамдар реті', '编号 = 步骤顺序'],
+    board: ['На доске', 'Тақтада', '白板原文'], what: ['Что происходит', 'Не болады', '这一步做什么'], from: ['Откуда приходит', 'Қайдан келеді', '来自'],
+    to: ['Куда передаёт', 'Қайда жібереді', '交给'], rel: ['Связано линией', 'Сызықпен байланысты', '连线相关'], sys: ['Как это в системе Alasu', 'Alasu жүйесінде қалай', '在 Alasu 系统中'],
+    ask: ['Нужно уточнить', 'Нақтылау керек', '待确认'], prev: ['← Назад', '← Алдыңғы', '← 上一步'], next: ['Далее →', 'Келесі →', '下一步 →'], again: ['С начала ↺', 'Басынан ↺', '从头开始 ↺'],
+    flow: ['Процесс', 'Процесс', '流程'], role: ['Роль', 'Рөл', '角色'], colon: [': ', ': ', '：']
+  };
+  function schStep(n, total) { return [ 'Шаг ' + n + ' из ' + total, n + '-қадам, барлығы ' + total, '第 ' + n + ' 步，共 ' + total + ' 步' ]; }
+  function schBz(p, t) { var u = 1 - t; return [u * u * u * p[0][0] + 3 * u * u * t * p[1][0] + 3 * u * t * t * p[2][0] + t * t * t * p[3][0], u * u * u * p[0][1] + 3 * u * u * t * p[1][1] + 3 * u * t * t * p[2][1] + t * t * t * p[3][1]]; }
+  function schSplit(p, t) {
+    function m(a, b) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; }
+    var a = m(p[0], p[1]), b = m(p[1], p[2]), c = m(p[2], p[3]), d = m(a, b), e = m(b, c), f = m(d, e);
+    return [[p[0], a, d, f], [f, e, c, p[3]]];
+  }
+  // Подрезает кривую по краям блоков: стрелка упирается в рамку, а не прячется под блоком.
+  function schClip(p, A, B, padB) {
+    function inside(n, q, pad) { return Math.abs(q[0] - n.x) <= n.w / 2 + pad && Math.abs(q[1] - n.y) <= n.h / 2 + pad; }
+    var N = 240, t0 = 0, t1 = 1, i;
+    for (i = 0; i <= N; i++) { if (!inside(A, schBz(p, i / N), 2)) { t0 = i / N; break; } }
+    for (i = N; i >= 0; i--) { if (!inside(B, schBz(p, i / N), padB)) { t1 = i / N; break; } }
+    if (t1 <= t0 + 0.02) return p;
+    var right = schSplit(p, t0)[1];
+    return schSplit(right, (t1 - t0) / (1 - t0))[0];
+  }
+  function renderScheme(root) {
+    var byId = {}, order = SCH.nodes.slice().sort(function (a, b) { return a.n - b.n; }), total = order.length, V = SCH.view;
+    SCH.nodes.forEach(function (n) { byId[n.id] = n; });
+    if (!byId[state.sNode]) state.sNode = order[0].id;
+    function chipText(n) { return n.chip ? schL(n.chip) : n.label.split('\n')[0] + ' — ' + schL(n.nm); }
+    function titleOf(n) { return n.title ? schL(n.title) : n.label + ' — ' + schL(n.nm); }
+
+    root.appendChild(h('p', { class: 'sum sch-intro', notr: true, text: schL(SCH_TXT.intro) }));
+    root.appendChild(h('p', { class: 'muted sch-note', notr: true, text: schL(SCH_TXT.note) }));
+
+    var svg = svgEl('svg', { viewBox: V.join(' '), role: 'group', 'aria-label': schL(SCH_TXT.aria) });
+    var defs = svgEl('defs', {});
+    [['sch-a', 'ma'], ['sch-a2', 'ma ma2'], ['sch-a3', 'ma ma3']].forEach(function (m) {
+      var mk = svgEl('marker', { id: m[0], viewBox: '0 0 10 10', refX: '9', refY: '5', markerWidth: '7', markerHeight: '7', orient: 'auto-start-reverse' });
+      mk.appendChild(svgEl('path', { d: 'M 1 1 L 9 5 L 1 9', 'class': m[1] }));
+      defs.appendChild(mk);
+    });
+    svg.appendChild(defs);
+    var gE = svgEl('g', {}), gL = svgEl('g', {}), gN = svgEl('g', {}), edgeEls = [], nodeEls = {};
+    svg.appendChild(gE); svg.appendChild(gN); svg.appendChild(gL);
+    SCH.edges.forEach(function (e) {
+      var A = byId[e.a], B = byId[e.b], p = schClip(e.p, A, B, e.na ? 2 : 5);
+      var d = 'M ' + p[0].join(' ') + ' C ' + p[1].join(' ') + ' ' + p[2].join(' ') + ' ' + p[3].join(' ');
+      var path = svgEl('path', { d: d });
+      gE.appendChild(path);
+      edgeEls.push({ e: e, el: path });
+      if (e.lb) { var lt = svgEl('text', { x: e.lp[0], y: e.lp[1], 'class': 'sl', 'dominant-baseline': 'central' }); lt.textContent = e.lb; gL.appendChild(lt); }
+    });
+    SCH.nodes.forEach(function (n) {
+      var g = svgEl('g', { 'class': 'sn t-' + n.t, transform: 'translate(' + n.x + ' ' + n.y + ')', tabindex: '0', role: 'button', 'aria-label': n.n + '. ' + titleOf(n) });
+      var tl = svgEl('title', {}); tl.textContent = titleOf(n); g.appendChild(tl);
+      g.appendChild(svgEl('rect', { x: -n.w / 2, y: -n.h / 2, width: n.w, height: n.h, rx: n.pay ? 24 : 13, 'class': 'bx' }));
+      function txt(s, x, y, cls, extra) {
+        var t = svgEl('text', { x: x, y: y, 'class': cls, 'dominant-baseline': 'central' });
+        if (extra) for (var k in extra) t.setAttribute(k, extra[k]);
+        t.textContent = s; g.appendChild(t); return t;
+      }
+      if (n.pay) {
+        txt(schL(n.head), 0, -n.h / 2 + 30, 'ph');
+        g.appendChild(svgEl('path', { d: 'M -184 -68 H -198 V 68 H -184 M -198 0 H -184', 'class': 'pbk' }));
+        n.lines.forEach(function (s, i) {
+          var y = (i - (n.lines.length - 1) / 2) * 66;
+          g.appendChild(svgEl('circle', { cx: -168, cy: y, r: 5, 'class': 'pdot' }));
+          txt(s, -152, y, 'lb st', { 'font-size': 28 });
+          if (i < n.lines.length - 1) g.appendChild(svgEl('line', { x1: -152, x2: 196, y1: y + 33, y2: y + 33, 'class': 'psep' }));
+        });
+      } else {
+        var lines = n.label.split('\n'), fs = n.size || 26, lh = fs + 4, cap = schL(n.cap || n.nm), capH = cap ? 22 : 0, top = -(lines.length * lh + capH) / 2;
+        lines.forEach(function (s, i) { txt(s, 0, top + lh * (i + 0.5), 'lb', { 'font-size': fs }); });
+        if (cap) txt(cap, 0, top + lines.length * lh + capH / 2 + 1, 'cp');
+        if (n.over) txt(n.over, 0, -n.h / 2 - 15, 'tgt');
+      }
+      var bx = -n.w / 2 + 3, by = -n.h / 2 + 3;
+      g.appendChild(svgEl('circle', { cx: bx, cy: by, r: 14, 'class': 'bdc' }));
+      txt(String(n.n), bx, by + 0.5, 'bdt');
+      g.addEventListener('click', function () { pick(n.id, true); });
+      g.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(n.id, false); } });
+      gN.appendChild(g);
+      nodeEls[n.id] = g;
+    });
+
+    var key = h('div', { class: 'sch-key', notr: true }, [
+      h('span', { class: 'k-role', notr: true }, [h('i'), schL(SCH_TXT.keyRole)]),
+      h('span', { class: 'k-log', notr: true }, [h('i'), schL(SCH_TXT.keyLog)]),
+      h('span', { class: 'k-pay', notr: true }, [h('i'), schL(SCH_TXT.keyPay)]),
+      h('span', { class: 'k-note', notr: true }, [h('i'), schL(SCH_TXT.keyNote)]),
+      h('span', { notr: true }, [h('b', { class: 'ln' }), schL(SCH_TXT.keyMain)]),
+      h('span', { notr: true }, [h('b', { class: 'ln thin' }), schL(SCH_TXT.keySec)]),
+      h('span', { notr: true }, [h('b', { class: 'num', text: '1', notr: true }), schL(SCH_TXT.keyNum)])
+    ]);
+    var scroll = h('div', { class: 'sch-scroll' }); scroll.appendChild(svg);
+    var det = h('div', { class: 'cdetail sch-det', id: 'sch-det', 'aria-live': 'polite' });
+    root.appendChild(h('div', { class: 'sch' }, [h('div', { class: 'sch-box' }, [scroll, key]), det]));
+
+    function paint() {
+      var sel = state.sNode, near = {};
+      edgeEls.forEach(function (r) {
+        var on = r.e.a === sel || r.e.b === sel, id = on ? 'sch-a3' : r.e.sec ? 'sch-a2' : 'sch-a';
+        if (on) near[r.e.a === sel ? r.e.b : r.e.a] = true;
+        r.el.setAttribute('class', 'se' + (r.e.sec ? ' sec' : '') + (on ? ' on' : ''));
+        if (!r.e.na) r.el.setAttribute('marker-end', 'url(#' + id + ')');
+        if (r.e.both) r.el.setAttribute('marker-start', 'url(#' + id + ')');
+        if (on) gE.appendChild(r.el);
+      });
+      Object.keys(nodeEls).forEach(function (id) {
+        var g = nodeEls[id];
+        g.setAttribute('class', 'sn t-' + byId[id].t + (id === sel ? ' on' : near[id] ? ' near' : ''));
+        g.setAttribute('aria-pressed', id === sel ? 'true' : 'false');
+      });
+    }
+    function nodeChip(id, lb) {
+      var o = byId[id];
+      return h('button', { type: 'button', class: 'chip plain', notr: true, onclick: function () { pick(id, false); } }, [
+        h('span', { class: 'st-n', text: String(o.n), notr: true }), chipText(o) + (lb ? ' · ' + lb : '')
+      ]);
+    }
+    function fill(focusId) {
+      var n = byId[state.sNode], k = order.indexOf(n), last = k === total - 1;
+      det.textContent = '';
+      det.appendChild(h('div', { class: 'sch-nav', notr: true }, [
+        h('span', { class: 'pd-k', notr: true, text: schL(schStep(n.n, total)) }),
+        h('span', { class: 'sch-btns', notr: true }, [
+          h('button', { type: 'button', class: 'pbtn', id: 'sch-prev', notr: true, disabled: k === 0 ? true : null, onclick: function () { pick(order[k - 1].id, false, 'sch-prev'); } }, [schL(SCH_TXT.prev)]),
+          h('button', { type: 'button', class: 'pbtn primary', id: 'sch-next', notr: true, onclick: function () { pick(order[last ? 0 : k + 1].id, false, 'sch-next'); } }, [schL(last ? SCH_TXT.again : SCH_TXT.next)])
+        ])
+      ]));
+      det.appendChild(h('h4', { notr: true, text: titleOf(n) }));
+      det.appendChild(h('p', { class: 'sch-orig', notr: true }, [schL(SCH_TXT.board) + schL(SCH_TXT.colon), h('b', { notr: true, text: '«' + (n.board || n.label.replace(/\n/g, ' ')) + '»' })]));
+      var ins = [], outs = [], rel = [];
+      function add(list, id, lb) { if (!list.some(function (x) { return x.id === id; })) list.push({ id: id, lb: lb }); }
+      SCH.edges.forEach(function (e) {
+        if (e.a !== n.id && e.b !== n.id) return;
+        var other = e.a === n.id ? e.b : e.a;
+        if (e.na) add(rel, other, e.lb);
+        else if (e.both) { add(ins, other, e.lb); add(outs, other, e.lb); }
+        else if (e.b === n.id) add(ins, other, e.lb);
+        else add(outs, other, e.lb);
+      });
+      var kv = h('dl', { class: 'kv' });
+      kv.appendChild(h('dt', { notr: true, text: schL(SCH_TXT.what) }));
+      kv.appendChild(h('dd', { notr: true, text: schL(n.what) }));
+      if (n.items) kv.appendChild(h('dd', { notr: true }, [h('ul', { class: 'sch-items', notr: true }, n.items.map(function (it) { return h('li', { notr: true, text: schL(it) }); }))]));
+      [[SCH_TXT.from, ins], [SCH_TXT.to, outs], [SCH_TXT.rel, rel]].forEach(function (x) {
+        if (!x[1].length) return;
+        kv.appendChild(h('dt', { notr: true, text: schL(x[0]) }));
+        kv.appendChild(h('dd', { notr: true }, [h('div', { class: 'chips', notr: true }, x[1].map(function (r) { return nodeChip(r.id, r.lb); }))]));
+      });
+      kv.appendChild(h('dt', { notr: true, text: schL(SCH_TXT.sys) }));
+      kv.appendChild(h('dd', { notr: true, text: schL(n.sys) }));
+      det.appendChild(kv);
+      var ab = h('div', { class: 'above' });
+      (n.links || []).forEach(function (l) {
+        if (l[0] === 'f') {
+          var fl = FLOWS.filter(function (f) { return f.id === l[1]; })[0];
+          if (fl) ab.appendChild(h('button', { type: 'button', class: 'lbtn', notr: true, onclick: function () { openFlow(fl.id, l[2] || 0); } }, [schL(SCH_TXT.flow) + schL(SCH_TXT.colon) + tx(fl.title) + ' →']));
+        } else if (l[0] === 'r' && roleBy[l[1]]) {
+          ab.appendChild(h('button', { type: 'button', class: 'lbtn', notr: true, onclick: function () { state.role = l[1]; setView('people'); } }, [schL(SCH_TXT.role) + schL(SCH_TXT.colon) + tx(roleBy[l[1]].name_ru) + ' →']));
+        }
+      });
+      if (ab.childNodes.length) det.appendChild(ab);
+      if (n.ask) det.appendChild(h('p', { class: 'sch-ask', notr: true }, [h('b', { notr: true, text: schL(SCH_TXT.ask) + schL(SCH_TXT.colon) }), schL(n.ask)]));
+      if (focusId) { var fb = document.getElementById(focusId); if (fb && !fb.disabled) fb.focus(); }
+    }
+    function pick(id, fromDiagram, focusId) {
+      state.sNode = id;
+      paint(); fill(focusId);
+      if (fromDiagram && window.matchMedia && window.matchMedia('(max-width: 1180px)').matches) {
+        var r = det.getBoundingClientRect();
+        if (r.top < 0 || r.top > window.innerHeight * 0.6) det.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+    paint(); fill();
   }
 
   function renderProject(root) {
@@ -1418,13 +1994,13 @@ details.fn summary .chips { margin-top: 6px; }
       return;
     }
     var hasCycle = !!(P.cycle && (P.cycle.stages || []).length);
-    if (!hasCycle && state.pview === 'cycle') state.pview = 'map';
-    root.appendChild(h('div', { class: 'bar', style: null }, [h('div', { class: 'seg sm', role: 'group', 'aria-label': 'Что показать' }, [['map', 'Карта проекта'], ['cycle', 'Рабочий цикл'], ['org', LANG === 'kk' ? 'Ұйымдық құрылым' : 'Организационная структура']].map(function (m) {
+    if (state.pview === 'cycle') state.pview = 'scheme';
+    root.appendChild(h('div', { class: 'bar', style: null }, [h('div', { class: 'seg sm', role: 'group', 'aria-label': 'Что показать' }, [['map', 'Карта проекта'], ['scheme', schL(SCH_TXT.tab)], ['org', LANG === 'kk' ? 'Ұйымдық құрылым' : 'Организационная структура']].map(function (m) {
       if (m[0] === 'cycle' && !hasCycle) return null;
-      return h('button', { type: 'button', id: 'pv-' + m[0], 'aria-pressed': state.pview === m[0] ? 'true' : 'false', onclick: function () { state.pview = m[0]; try { localStorage.setItem('alasu-map-pview', m[0]); } catch (e) {} render(); } }, [m[1]]);
-    })), DATA.site ? h('a', { class: 'lbtn', href: 'alasu-joba-kartasy-kk.drawio', download: true, text: 'Редактируемая схема (draw.io)' }) : null]));
-    if (state.pview === 'cycle') renderCycle(root, P);
-    else if (state.pview === 'org') renderOrgChart(root);
+      return h('button', { type: 'button', id: 'pv-' + m[0], 'aria-pressed': state.pview === m[0] ? 'true' : 'false', onclick: function () { state.pview = m[0]; try { localStorage.setItem('alasu-map-pview', m[0]); } catch (e) {} syncHash(); render(); } }, [m[1]]);
+    })), null]));
+    if (state.pview === 'org') renderOrgChart(root);
+    else if (state.pview === 'scheme') renderScheme(root);
     else renderMap(root, P);
   }
 
@@ -1662,7 +2238,7 @@ details.fn summary .chips { margin-top: 6px; }
     renderPanel();
   }
   function closePanel() {
-    state.table = null; trail = [];
+    state.table = null; trail = []; orgOpen = null;
     panel.hidden = true; scrim.hidden = true;
     document.documentElement.style.overflow = '';
     syncHash();
@@ -1773,10 +2349,11 @@ details.fn summary .chips { margin-top: 6px; }
   document.getElementById('q-clear').addEventListener('click', function () { qEl.value = ''; state.q = ''; render(); qEl.focus(); });
 
   // ---- адрес страницы: #project, #chains, #people, #screens, #tables, #functions, #c-<цепочка>, #t-<таблица>
-  var settingHash = false;
+  var settingHash = false, pviewRouted = false;
   function wantHash() {
     if (state.table) return 't-' + state.table.replace(/_/g, '-');
     if (state.view === 'chains' && state.flow) return 'c-' + slug(state.flow);
+    if (state.view === 'project' && state.pview === 'scheme') return 'scheme';
     return state.view;
   }
   function syncHash() {
@@ -1790,7 +2367,8 @@ details.fn summary .chips { margin-top: 6px; }
     var hsh = (location.hash || '').replace(/^#/, '');
     if (!hsh) return false;
     if (hsh === 'overview') hsh = 'project';
-    if (hsh === 'cycle' || hsh === 'map' || hsh === 'tasks') { state.pview = hsh === 'cycle' ? 'cycle' : 'map'; if (hsh === 'tasks') setTimeout(function () { var g = document.getElementById('gh-tasks'); if (g) g.scrollIntoView(); }, 60); hsh = 'project'; }
+    if (hsh === 'scheme' || hsh === 'cycle') { state.pview = 'scheme'; pviewRouted = true; hsh = 'project'; }
+    if (hsh === 'map' || hsh === 'tasks') { state.pview = 'map'; pviewRouted = true; if (hsh === 'tasks') setTimeout(function () { var g = document.getElementById('gh-tasks'); if (g) g.scrollIntoView(); }, 60); hsh = 'project'; }
     if (VIEWS.indexOf(hsh) !== -1 || hsh === 'functions') { state.view = hsh; state.table = null; return true; }
     if (hsh.slice(0, 2) === 'c-') { var fl = FLOWS.filter(function (f) { return slug(f.id) === hsh.slice(2); })[0]; if (fl) { state.view = 'chains'; state.flow = fl.id; state.table = null; return true; } }
     if (hsh.slice(0, 2) === 't-') { var t = TABLES.filter(function (x) { return x.name.replace(/_/g, '-') === hsh.slice(2); })[0]; if (t) { state.view = state.view || 'tables'; state.table = t.name; return true; } }
@@ -1833,7 +2411,7 @@ details.fn summary .chips { margin-top: 6px; }
   applyStatic();
   var routed = route();
   if (!routed) { try { var savedView = localStorage.getItem('alasu-map-view'); if (VIEWS.indexOf(savedView) !== -1 || savedView === 'functions') state.view = savedView; } catch (e) {} }
-  try { var pv = localStorage.getItem('alasu-map-pview'); if (pv === 'map' || pv === 'cycle' || pv === 'org') state.pview = pv; } catch (e) {}
+  try { var pv = localStorage.getItem('alasu-map-pview'); if (!pviewRouted && (pv === 'map' || pv === 'cycle' || pv === 'org' || pv === 'scheme')) state.pview = pv === 'cycle' ? 'scheme' : pv; } catch (e) {}
   try { var cm = localStorage.getItem('alasu-map-cmode'); if (cm === 'list' || cm === 'pipe') state.cMode = cm; } catch (e) {}
   if (!FLOWS.length && state.view === 'chains') state.view = 'tables';
   render();
