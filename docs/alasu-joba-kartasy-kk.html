@@ -578,6 +578,8 @@ details.fn summary .chips { margin-top: 6px; }
 .panel .org-k.no { color: var(--upd); }
 .panel .org-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; color: var(--ink-2); font-size: 13.5px; }
 .panel .org-roles { margin-top: 8px; flex-wrap: wrap; }
+.org-chart .org-node .org-who { display: block; margin-top: .2rem; color: #1f5fae; font-weight: 600; font-size: .95em; }
+.org-chart .org-ceo .org-who, .org-chart .org-lead .org-who { color: inherit; }
 
 /* под схемой процесса: полный лист «ESK / ALASU — схема рабочих процессов» (из ESK_ALASU_Modern.html, 1740×1050, масштабируется) */
 .ek-sec { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); }
@@ -10249,6 +10251,7 @@ window.ALASU_ZH_CN = {
     hint: ['Нажмите на любого сотрудника или отдел — откроется полная информация: что делает, чем пользуется и за что отвечает.',
       'Кез келген қызметкерді немесе бөлімді басыңыз — толық ақпарат ашылады: не істейді, не қолданады және неге жауапты.',
       '点击任一岗位或部门，即可查看完整信息：做什么、使用什么、负责什么。'],
+    now: ['Сейчас отвечает', 'Қазір жауапты', '现任负责人'],
     staff: ['По штату', 'Штат бойынша', '编制'], dept: ['Подразделение', 'Бөлім', '部门'], boss: ['Подчиняется', 'Кімге бағынады', '上级'],
     subs: ['В подчинении', 'Қол астында', '下属'], members: ['Кто входит', 'Құрамы', '成员'], place: ['Место в структуре', 'Құрылымдағы орны', '在组织中的位置'],
     role: ['Роль в системе Alasu', 'Alasu жүйесіндегі рөлі', 'Alasu 系统角色'],
@@ -10265,6 +10268,15 @@ window.ALASU_ZH_CN = {
   };
   // Узел: подпись [ru, kk, zh], численность, роли в системе, пометка, стиль, подчинённые / состав отдела.
   function orgN(label, count, roles, kids, opts) { opts = opts || {}; return { label: label, count: count, roles: roles || [], kids: kids || [], note: opts.note || null, style: opts.style || null, about: opts.about || null }; }
+  // Кто сейчас на должности (заказчик, 24.12.2026).
+  // Только имена; должность, где человек не назначен, остаётся без подписи.
+  var ORG_WHO = {
+    ceo: ['Ермек Ага', 'Ермек аға'], finance_director: ['Равиль', 'Равиль', '拉维尔'], cashier: ['Равиль', 'Равиль', '拉维尔'],
+    regional_director: ['Серик', 'Серік'], commercial_director: ['Ербек'], head_sales: ['Жанбота'], supervisor: ['Жанбота'],
+    sales_analyst: ['Гаухар С.'], marketing: ['Гаухар К.'], chief_accountant: ['Роза'], order_operator: ['Румина'],
+    head_logistics: ['Талгат', 'Талғат'], warehouse_manager: ['Тлеугали', 'Тілеуғали'], sysadmin: ['Жантуган'], security: ['Олжас']
+  };
+  function orgWho(x) { return x.roles.map(function (c) { return ORG_WHO[c]; }).filter(Boolean)[0] || null; }
   var ORG = (function () {
     var finance = orgN(['Финансовая часть', 'Қаржы бөлімі', '财务部门'], null, null, [
       orgN(['Главный бухгалтер', 'Бас бухгалтер', '总会计师'], 1, ['chief_accountant'], [
@@ -10308,7 +10320,7 @@ window.ALASU_ZH_CN = {
     var territories = orgN(['Территориальные менеджеры', 'Аумақтық менеджерлер', '区域经理'], 5, ['territory_manager'], null,
       { note: ['Регионы и дистрибьюторы', 'Өңірлер мен дистрибьюторлар', '各地区及经销商'], style: 'unit' });
     var root = orgN(['Генеральный директор', 'Бас директор', '总经理'], 1, ['ceo'], [
-      orgN(['Финансовый директор', 'Қаржы директоры', '财务总监'], null, ['finance_director'], [finance, logistics, administration], { note: ['Равиль', 'Равиль', '拉维尔'], style: 'lead' }),
+      orgN(['Финансовый директор', 'Қаржы директоры', '财务总监'], null, ['finance_director'], [finance, logistics, administration], { style: 'lead' }),
       orgN(['Региональный директор', 'Өңірлік директор', '大区总监'], 1, ['regional_director'], [sales, territories], { style: 'lead' })
     ]);
     var all = [], n = 0;
@@ -10322,8 +10334,10 @@ window.ALASU_ZH_CN = {
     function label(translations) { return orgPick(translations, lang); }
     function nodeBtn(x, extra) {
       var caption = label(x.label) + (x.count == null ? '' : ' · ' + x.count);
+      var who = orgWho(x);
       return h('button', { type: 'button', class: 'org-node' + (extra || ''), notr: true, 'aria-haspopup': 'dialog', onclick: function () { orgShow(x.id, true); } }, [
-        caption, x.note ? h('small', { text: label(x.note), notr: true }) : null
+        caption, who ? h('span', { class: 'org-who', text: label(who), notr: true }) : null,
+        x.note ? h('small', { text: label(x.note), notr: true }) : null
       ]);
     }
     function node(x) {
@@ -10335,7 +10349,7 @@ window.ALASU_ZH_CN = {
     }
     root.appendChild(h('section', { class: 'main org-chart', lang: lang, 'aria-labelledby': 'org-heading' }, [
       h('h2', { id: 'org-heading', text: label(['Организационная структура ESK / ALASU', 'ESK / ALASU ұйымдық құрылымы', 'ESK / ALASU 组织架构']), notr: true }),
-      h('p', { class: 'sum', text: label(['Обновлено 22 октября 2026 года', '2026 жылғы 22 қазанда жаңартылды', '更新于 2026 年 10 月 22 日']), notr: true }),
+      h('p', { class: 'sum', text: label(['Обновлено 24 декабря 2026 года', '2026 жылғы 24 желтоқсанда жаңартылды', '更新于 2026 年 12 月 24 日']), notr: true }),
       h('p', { class: 'org-hint', text: label(ORG_TXT.hint), notr: true }),
       h('ul', null, [h('li', null, [
         nodeBtn(ORG.root, ' org-ceo'),
@@ -10372,6 +10386,7 @@ window.ALASU_ZH_CN = {
       h('button', { type: 'button', class: 'x', id: 'panel-close', 'aria-label': L(ORG_TXT.close), notr: true, onclick: closePanel }, ['×'])
     ]);
     var body = h('div', { class: 'panel-body' });
+    if (orgWho(x)) body.appendChild(blk(ORG_TXT.now, [h('p', { notr: true }, [h('b', { notr: true, text: L(orgWho(x)) })])]));
     if (x.note) body.appendChild(h('p', { class: 'note', notr: true, text: L(x.note) }));
     if (!x.roles.length) {
       // отдел
